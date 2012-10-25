@@ -8,10 +8,14 @@ The goal is feature parity with mod_pagespeed.  What else do we need to do to ge
 ## asynchronous rewriting
 _2012-10-25:_ The master branch has a rewriter that blocks the main nginx event loop while the jefftk-async-rewrite branch has a start at an async version.  The async version doesn't work yet, and even after it does there are many TODOs that will need fixing.
 
+People: jefftk, weibinyao
+
 ## fetching
 _2012-10-25:_ All branches are using WgetUrlFetcher for background resource fetches.  This lets us keep working but it has many drawbacks including running `wget` in a separate process for every fetch and not supporting parallel fetches.  Junmin is going to be working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.
 
 We had discussed importing the APR-based [serf](http://code.google.com/p/serf/) fetcher that we use in mod_pagespeed, but aside from adding a dependency on APR serf runs its own event loop in a thread and if we can use just the main nginx event loop that would be better.
+
+People: junmin
 
 ## caching
 _2012-10-25:_ All branches are using just the `LRUCache`.  We definitely need the `FileCache` and would also like to get some sort of memcache set up.  Which memcache client library to use is still an open question.  Is there one already integrated into nginx?  Support for redis could also be good, though I understand that if we speak the memcache protocol we'll also work with redis.
