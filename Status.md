@@ -1,3 +1,5 @@
+Summary: not yet functional or ready for any use beyond development work.
+
 # Status of ngx_pagespeed
 _What needs doing?_
 
