@@ -1,1 +1,1 @@
-Welcome to the ngx_pagespeed wiki!
+[Status](https://github.com/pagespeed/ngx_pagespeed/wiki/Status): how far along are we, and what needs doing?
