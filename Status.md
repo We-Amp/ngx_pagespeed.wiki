@@ -5,15 +5,18 @@ _What needs doing?_
 
 The goal is feature parity with mod_pagespeed.  What else do we need to do to get there?
 
-## asynchronous rewriting
-_2012-11-02:_ Working, with a lot of TODOs that need fixing.
-
 ## fetching
 _2012-11-02:_ All branches are using WgetUrlFetcher for background resource fetches.  This lets us keep working but it has many drawbacks including running `wget` in a separate process for every fetch and not supporting parallel fetches.  Junmin is going to be working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.
 
 We had discussed importing the APR-based [serf](http://code.google.com/p/serf/) fetcher that we use in mod_pagespeed, but aside from adding a dependency on APR serf runs its own event loop in a thread and if we can use just the main nginx event loop that would be better.
 
 People: junmin
+
+## headers
+Headers are passed through into pagespeed properly now, but they're not passed out again.  The code currently prints "Would set header X" for each one, but setting them right requires handling nginx's table structures.
+
+## locking
+In `ngx_base_fetch` we have `Lock()` and `Unlock()` which don't do anything except print "Would lock/unlock".  Without locks we're open to race conditions.
 
 ## caching
 _2012-11-06:_ All branches are using just the `LRUCache`.  We definitely need the `FileCache` and would also like to get some sort of memcache set up.  Which memcache client library to use is still an open question.  Is there one already integrated into nginx?  Support for redis could also be good, though I understand that if we speak the memcache protocol we'll also work with redis.
