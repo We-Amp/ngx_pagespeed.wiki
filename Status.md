@@ -18,6 +18,9 @@ _2012-11-06:_ Headers are passed through into pagespeed properly now, but they'r
 ## locking
 _2012-11-06:_ In `ngx_base_fetch` we have `Lock()` and `Unlock()` which don't do anything except print "Would lock/unlock".  Without locks we're open to race conditions.
 
+## configuration
+_2012-11-06:_ We want as little configuration as possible to be nginx specific.  Which means ideally we have only a single configuration option, which can be repeated and passes a string through to RewriteOptions for parsing.  This is not how mod_pagespeed does things, but we wish we'd written it that way and may switch to it.
+
 ## caching
 _2012-11-06:_ All branches are using just the `LRUCache`.  We definitely need the `FileCache` and would also like to get some sort of memcache set up.  Which memcache client library to use is still an open question.  Is there one already integrated into nginx?  Support for redis could also be good, though I understand that if we speak the memcache protocol we'll also work with redis.
 
@@ -39,8 +42,7 @@ People: jefftk
 ### load testing
 _2012-11-02:_ Google [needs to](http://code.google.com/p/modpagespeed/issues/detail?id=539) open source the mod_pagespeed load testing setup.  It may need some modification to work with ngx_pagespeed.  Once we have something that works at all it would be good to get a sense of how much work we need to get to (and beyond!) the performance level of mod_pagespeed on Apache.
 
-## configuration
-_2012-11-02:_ We want as little configuration as possible to be nginx specific.  Which means ideally we have only a single configuration option, which can be repeated and passes a string through to RewriteOptions for parsing.  This is not how mod_pagespeed does things, but we wish we'd written it that way and may switch to it.
+
 
 ## low priority
 
