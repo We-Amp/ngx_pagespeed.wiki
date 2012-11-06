@@ -16,16 +16,18 @@ We had discussed importing the APR-based [serf](http://code.google.com/p/serf/) 
 People: junmin
 
 ## caching
-_2012-11-02:_ All branches are using just the `LRUCache`.  We definitely need the `FileCache` and would also like to get some sort of memcache set up.  Which memcache client library to use is still an open question.  Is there one already integrated into nginx?  Support for redis could also be good, though I understand that if we speak the memcache protocol we'll also work with redis.
+_2012-11-06:_ All branches are using just the `LRUCache`.  We definitely need the `FileCache` and would also like to get some sort of memcache set up.  Which memcache client library to use is still an open question.  Is there one already integrated into nginx?  Support for redis could also be good, though I understand that if we speak the memcache protocol we'll also work with redis.
+
+People: otto
 
 ## testing
-_2012-11-02:_ We have no testing, but there are tests we should be able to port from mod_pagespeed.
+_2012-11-06:_ We have the generic pagespeed system test running, but it fails pretty early because we don't yet handle headers properly.
 
 ### unit testing
 _2012-11-02:_ We still need to figure out how we're going to run unit tests on nginx code.
 
 ### integration testing
-_2012-11-02:_ [`system_test.sh`](http://code.google.com/p/modpagespeed/source/browse/trunk/src/install/system_test.sh) should work for ngx_pagespeed without changes.  [`apache_system_test.sh`](http://code.google.com/p/modpagespeed/source/browse/trunk/src/install/apache_system_test.sh) will need porting.
+_2012-11-06:_ [`system_test.sh`](http://code.google.com/p/modpagespeed/source/browse/trunk/src/install/system_test.sh) runs but fails early.  [`apache_system_test.sh`](http://code.google.com/p/modpagespeed/source/browse/trunk/src/install/apache_system_test.sh) will need porting.
 
 People: jefftk
 
