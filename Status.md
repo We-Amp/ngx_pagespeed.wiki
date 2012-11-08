@@ -6,7 +6,7 @@ _What needs doing?_
 The goal is feature parity with mod_pagespeed.  What else do we need to do to get there?
 
 ## fetching
-_2012-11-02:_ We use WgetUrlFetcher for background resource fetches.  It's a thin wrapper around `wget`, but while it works it is has many drawbacks (a separate process for every fetch, no parallel fetches).  Junmin is working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.  See [#34 native nginx fetcher](https://github.com/pagespeed/ngx_pagespeed/issues/34).
+_2012-11-07:_ We use WgetUrlFetcher for background resource fetches.  It's a thin wrapper around `wget`, but while it works it is has many drawbacks (a separate process for every fetch, no parallel fetches).  Junmin is working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.  See [#34 native nginx fetcher](https://github.com/pagespeed/ngx_pagespeed/issues/34).
 
 ## locking
 _2012-11-06:_ In `ngx_base_fetch` we have `Lock()` and `Unlock()` which don't do anything except print "Would lock/unlock".  Without locks we're open to race conditions.
