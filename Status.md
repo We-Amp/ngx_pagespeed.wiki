@@ -6,11 +6,7 @@ _What needs doing?_
 The goal is feature parity with mod_pagespeed.  What else do we need to do to get there?
 
 ## fetching
-_2012-11-02:_ All branches are using WgetUrlFetcher for background resource fetches.  This lets us keep working but it has many drawbacks including running `wget` in a separate process for every fetch and not supporting parallel fetches.  Junmin is going to be working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.
-
-We had discussed importing the APR-based [serf](http://code.google.com/p/serf/) fetcher that we use in mod_pagespeed, but aside from adding a dependency on APR serf runs its own event loop in a thread and if we can use just the main nginx event loop that would be better.
-
-People: junmin
+_2012-11-02:_ All branches are using WgetUrlFetcher for background resource fetches.  This lets us keep working but it has many drawbacks including running `wget` in a separate process for every fetch and not supporting parallel fetches.  Junmin is working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.  See issue #34.
 
 ## headers
 _2012-11-06:_ Headers are passed through into pagespeed properly now, but they're not passed out again.  The code currently prints "Would set header X" for each one, but setting them right requires handling nginx's table structures.
