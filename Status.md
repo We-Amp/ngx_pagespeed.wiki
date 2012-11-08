@@ -9,7 +9,7 @@ The goal is feature parity with mod_pagespeed.  What else do we need to do to ge
 _2012-11-07:_ We use WgetUrlFetcher for background resource fetches.  It's a thin wrapper around `wget`, but while it works it is has many drawbacks (a separate process for every fetch, no parallel fetches).  Junmin is working on implementing a [`UrlAsyncFetcher`](http://modpagespeed.com/psol/classnet__instaweb_1_1UrlAsyncFetcher.html) that uses nginx's event api.  See [#34 native nginx fetcher](https://github.com/pagespeed/ngx_pagespeed/issues/34).
 
 ## locking
-_2012-11-06:_ In `ngx_base_fetch` we have `Lock()` and `Unlock()` which don't do anything except print "Would lock/unlock".  Without locks we're open to race conditions.
+_2012-11-07:_ In `ngx_base_fetch` we have `Lock()` and `Unlock()` which don't do anything except print "Would lock/unlock".  Without locks we're open to race conditions.  Ben is working on this; see [#35 locking in ngx_base_fetch](https://github.com/pagespeed/ngx_pagespeed/issues/35).
 
 ## configuration
 _2012-11-06:_ We want as little configuration as possible to be nginx specific.  Which means ideally we have only a single configuration option, which can be repeated and passes a string through to RewriteOptions for parsing.  This is not how mod_pagespeed does things, but we wish we'd written it that way and may switch to it.
