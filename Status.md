@@ -1,4 +1,4 @@
-Summary: not yet functional or ready for any use beyond development work.
+Summary: mostly functional, with stability issues.  Not ready for production use.
 
 # Status of ngx_pagespeed
 _What needs doing?_
