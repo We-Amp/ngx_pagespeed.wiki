@@ -70,6 +70,15 @@ The two main places we interact with an Nginx request are in a body filter and a
     body filter and then to PageSpeed via the ProxyFetch, then after optimizing or hitting the deadline
     PageSpeed wakes up Nginx with the pipe, and Nginx sends out the rewritten html. 
 
+13. When the user's browser sees `navbar.js` and `hover.js` it will request them from Nginx, and while
+    first our content filter and then our body filter will see each request we won't do anything.
+
+14. The request for `site.css.pagespeed.cf.qRa2j71s4H.css`, however, will be answered by our
+    content filter.  We pass the request to PageSpeed via ResourceFetch, and PageSpeed will pull
+    the rewritten resource out of cache.  (In the unlikely event that the resource is not in cache,
+    there is enough information in the requested filename that PageSpeed can fully reconstruct the
+    optimized resource.)  We go through the same output flow with writing a byte to a pipe to notify
+    Nginx that we have data to send out.
 
 [1] As tracked in Issue #102, our content handler is not always called first.  This needs
     to be fixed, and this description assumes we've fixed it.
