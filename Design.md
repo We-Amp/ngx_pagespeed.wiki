@@ -38,6 +38,14 @@ The two main places we interact with an Nginx request are in a body filter and a
         <link rel="stylesheet" href="site.css">
         <script src="navbar.js">
         <script src="hover.js">
+
+7. We pass this to PageSpeed via a ProxyFetch.  While PageSpeed is running in another thread,
+   ProxyFetch handles all the thread-safety complexity here.
+
+8. We need to give PageSpeed time to optimize this html, and it's running in a different thread,
+   so we're not going to have output ready for Nginx immediately.  Instead we create a pipe and
+   tell Nginx to watch the output end.  Once PageSpeed has some data ready it will be able to
+   write a byte to the pipe and notify Nginx.
  
 [1] As tracked in Issue #102, our content handler is not always called first.  This needs
     to be fixed, and this description assumes we've fixed it.
