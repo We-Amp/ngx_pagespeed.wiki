@@ -35,8 +35,8 @@ The two main places we interact with an Nginx request are in a body filter and a
    the contents of the buffer chain on the first call to the body filter are:
 
         <html>
-        <link rel="stylesheet" href="site.css">
         <script src="navbar.js">
+        <link rel="stylesheet" href="site.css">
         <script src="hover.js">
 
 7. We pass this to PageSpeed via a ProxyFetch.  While PageSpeed is running in another thread,
@@ -46,6 +46,30 @@ The two main places we interact with an Nginx request are in a body filter and a
    so we're not going to have output ready for Nginx immediately.  Instead we create a pipe and
    tell Nginx to watch the output end.  Once PageSpeed has some data ready it will be able to
    write a byte to the pipe and notify Nginx.
+
+9. PageSpeed parses this html chunk, identifies the three resources in it, and tells the fetcher
+   ([Serf](http://code.google.com/p/serf/)) to retrieve them.  This means a loopback fetch,
+   where Serf requests the resources from Nginx over http.
+
+10. We run a Schedule thread that keeps this optimization under a very tight deadline.
+    If Nginx takes too long to respond with resources or anything else makes us take too long
+    we send the html out with whatever optimizations we have completed so far.  Imagine that
+    in this case only `site.css` is fetched and optimized by the time we hit our rewrite
+    deadline.
  
+11. PageSpeed writes a byte to the pipe Nginx is watching, which makes Nginx to invoke our
+    code on its main thread (the only thread it knows about).  We copy the output bytes from
+    PageSpeed to an Nginx buffer chain and then Nginx sends them out to the user's browser:
+
+        <html>
+        <script src="navbar.js">
+        <link rel="stylesheet" href="site.css.pagespeed.cf.qRa2j71s4H.css">
+        <script src="hover.js">
+
+12. The rest of the html will go through the same path: as it comes into Nginx it will go to our
+    body filter and then to PageSpeed via the ProxyFetch, then after optimizing or hitting the deadline
+    PageSpeed wakes up Nginx with the pipe, and Nginx sends out the rewritten html. 
+
+
 [1] As tracked in Issue #102, our content handler is not always called first.  This needs
     to be fixed, and this description assumes we've fixed it.
