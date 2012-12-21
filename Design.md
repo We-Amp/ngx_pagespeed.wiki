@@ -9,7 +9,7 @@ The two main places we interact with an Nginx request are in a body filter and a
         GET / HTTP/1.1
         Host: example.com
 
-2. Nginx calls our content handler [1], which declines to handle the request because it's
+2. Nginx calls our content handler [^1], which declines to handle the request because it's
    not for an optimized `.pagespeed.` resource.
 
 3. Nginx continues trying other content handlers until it finds one that can handle the
@@ -19,5 +19,5 @@ The two main places we interact with an Nginx request are in a body filter and a
 4. Whatever content handler Nginx selects will
 
  
-[1] As tracked in Issue #102, our content handler is not always called first.  This needs
-    to be fixed, and this description assumes we've fixed it.
+[^1] As tracked in Issue #102, our content handler is not always called first.  This needs
+     to be fixed, and this description assumes we've fixed it.
