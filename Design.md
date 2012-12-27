@@ -80,5 +80,6 @@ The two main places we interact with an Nginx request are in a body filter and a
     optimized resource.)  We go through the same output flow with writing a byte to a pipe to notify
     Nginx that we have data to send out.
 
+***
 [1] As tracked in Issue #102, our content handler is not always called first.  This needs
     to be fixed, and this description assumes we've fixed it.
