@@ -1,4 +1,4 @@
-_Accurate as of 2012-12-21_
+_As of 2012-12-21_
 
 Most of ngx_pagespeed is glue code, attaching PageSpeed to Nginx.  What's attached to what, and how does it work?
 
