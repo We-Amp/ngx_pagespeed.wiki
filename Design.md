@@ -13,7 +13,7 @@ The two main places we interact with an Nginx request are in a body filter and a
    not for an optimized `.pagespeed.` resource.
 
 3. Nginx continues trying other content handlers until it finds one that can handle the
-   request.  This may be a `proxy_pass`, `fastcgi_pass`, a `try_files`, or anything else
+   request.  This may be a `proxy_pass`, `fastcgi_pass`, a `try_files`, static file, or anything else
    that the webmaster might have configured Nginx to use.
 
 4. Whatever content handler Nginx selects will start streaming a response as a linked list
