@@ -1,4 +1,4 @@
-Summary: alpha.  Ready for testing, and potentially production use by people who like bleeding edge software.
+Summary: alpha.  Ready for testing, and potentially production use by people who are satisfied with their testing.
 
 # Status of ngx_pagespeed
 _What needs doing?_
