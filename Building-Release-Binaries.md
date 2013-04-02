@@ -8,6 +8,7 @@ On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespee
 
     $ cd mod_pagespeed/src/
     $ svn up -rXXXX
+    $ export PATH=$PATH:~/bin/depot_tools
     $ gclient runhooks
     $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
