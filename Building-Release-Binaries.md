@@ -4,7 +4,21 @@ First, start a new branch to work in.
 
 To build new binaries, get two virtual machines (32bit and 64bit) running old versions of linux.  I'm using ubuntu v8.  Because binaries are forward compatible but not backward compatible, we need to be building on a system with a toolchain at least as old as the one someone might use to try and build against.
 
-On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespeed#how-to-build), complex version, though the step of building `pagespeed_automatic.a`.  Then run a bunch of scps:
+On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespeed#how-to-build), complex version, though the step of building `pagespeed_automatic.a`.  If you've already done this, and are just updating for a new release of binaries, you can follow a simpler process:
+
+    $ cd mod_pagespeed/src/
+    $ svn up -rXXXX
+    $ gclient runhooks
+    $ make AR.host="$PWD/build/wrappers/ar.sh" \
+       AR.target="$PWD/build/wrappers/ar.sh" \
+       BUILDTYPE=Release \
+       mod_pagespeed_test pagespeed_automatic_test
+    $ cd ~/mod_pagespeed/src/net/instaweb/automatic
+    $ make AR.host="$PWD/../../../build/wrappers/ar.sh" \
+       AR.target="$PWD/../../../build/wrappers/ar.sh" \
+       all
+
+Then run a bunch of scps:
 
     for library in
         net/instaweb/automatic/pagespeed_automatic.a
