@@ -11,13 +11,13 @@ On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespee
     $ export PATH=$PATH:~/bin/depot_tools
     $ gclient runhooks
     $ make AR.host="$PWD/build/wrappers/ar.sh" \
-       AR.target="$PWD/build/wrappers/ar.sh" \
-       BUILDTYPE=Release \
-       mod_pagespeed_test pagespeed_automatic_test && \
-     cd ~/mod_pagespeed/src/net/instaweb/automatic && \
-     make AR.host="$PWD/../../../build/wrappers/ar.sh" \
-       AR.target="$PWD/../../../build/wrappers/ar.sh" \
-       all
+        AR.target="$PWD/build/wrappers/ar.sh" \
+        BUILDTYPE=Release \
+        mod_pagespeed_test pagespeed_automatic_test && \
+      cd ~/mod_pagespeed/src/net/instaweb/automatic && \
+      make AR.host="$PWD/../../../build/wrappers/ar.sh" \
+        AR.target="$PWD/../../../build/wrappers/ar.sh" \
+        all
 
 Then run a bunch of scps:
 
