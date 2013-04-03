@@ -25,7 +25,7 @@ Then run a bunch of scps:
         net/instaweb/automatic/pagespeed_automatic.a \
         out/Release/obj.target/third_party/serf/libserf.a \
         out/Release/obj.target/third_party/apr/libapr.a \
-        out/Release/obj.target/third_party/aprutil/libaprutil.a \
+        out/Release/obj.target/third_party/aprutil/libaprutil.a
       do scp hostname-32-bit:mod_pagespeed/src/$library lib/Release/linux/ia32/ \
     done
 
