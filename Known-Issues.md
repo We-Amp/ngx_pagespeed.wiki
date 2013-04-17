@@ -14,6 +14,8 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
   * [Issue #56](https://github.com/pagespeed/ngx_pagespeed/issues/56)
   * The root issue is that ngx_pagespeed can't yet set html headers based on the html body:
     [Issue #148](https://github.com/pagespeed/ngx_pagespeed/issues/148).
+* FetchProxy
+  * [Issue #247](https://github.com/pagespeed/ngx_pagespeed/pull/247)
 * Automatically Enable Gzip Compression
   * As a workaround you can manually add to your config:
     ```
@@ -38,6 +40,3 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
     gzip_http_version 1.0;
     ```
   * [Issue #238](https://github.com/pagespeed/ngx_pagespeed/issues/238)
-
-## Bugs
-
