@@ -5,3 +5,5 @@
 [Design](https://github.com/pagespeed/ngx_pagespeed/wiki/Design): How does it work?  How do we attach nginx and the pagespeed optimization libraries?
 
 [Building Release Binaries](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-Release-Binaries)
+
+[Building PSOL From Source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source)
