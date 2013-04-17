@@ -5,6 +5,8 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
   * [Issue #42](https://github.com/pagespeed/ngx_pagespeed/issues/42)
 * DNS Prefetching
 * Convert meta tags
+  * [mod_pagespeed doc](https://developers.google.com/speed/docs/mod_pagespeed/filter-convert-meta-tags)
+  * [Issue #56](https://github.com/pagespeed/ngx_pagespeed/issues/56)
 * Automatically enable gzip compression
   * As a workaround you can manually add to your config:
     ```
