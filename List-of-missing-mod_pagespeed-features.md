@@ -5,11 +5,13 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
   * [Issue #42](https://github.com/pagespeed/ngx_pagespeed/issues/42)
 * Insert DNS Prefetch Requests
   * [mod_pagespeed doc](https://developers.google.com/speed/docs/mod_pagespeed/filter-insert-dns-prefetch)
-  * The root issue here is that ngx_pagespeed doesn't have the property cache yet: [Issue #43]
-    (https://github.com/pagespeed/ngx_pagespeed/issues/43)
+  * The root issue is that ngx_pagespeed doesn't have the property cache yet: [Issue #43]
+    (https://github.com/pagespeed/ngx_pagespeed/issues/43).
 * Convert Meta Tags
   * [mod_pagespeed doc](https://developers.google.com/speed/docs/mod_pagespeed/filter-convert-meta-tags)
   * [Issue #56](https://github.com/pagespeed/ngx_pagespeed/issues/56)
+  * The root issue is that ngx_pagespeed can't yet set html headers based on the html body:
+    [Issue #148](https://github.com/pagespeed/ngx_pagespeed/issues/148).
 * Automatically Enable Gzip Compression
   * As a workaround you can manually add to your config:
     ```
