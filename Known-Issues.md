@@ -1,4 +1,4 @@
-# Missing mod_pagespeed Features
+## Missing mod_pagespeed Features
 
 Most of mod_pagespeed's features work in nginx, but a few still need to be ported:
 
@@ -39,5 +39,5 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
     ```
   * [Issue #238](https://github.com/pagespeed/ngx_pagespeed/issues/238)
 
-# Bugs
+## Bugs
 
