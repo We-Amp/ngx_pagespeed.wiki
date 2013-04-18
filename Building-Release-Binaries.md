@@ -7,14 +7,14 @@ To build new binaries, get two virtual machines (32bit and 64bit) running old ve
 On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespeed#how-to-build), complex version, though the step of building `pagespeed_automatic.a`.  If you've already done this, and are just updating for a new release of binaries, you can follow a simpler process:
 
     $ cd mod_pagespeed/src/
-    $ svn up -rXXXX
+    $ svn switch http://modpagespeed.googlecode.com/svn/tags/X.Y.ZZ.W/src
     $ export PATH=$PATH:~/bin/depot_tools
     $ gclient runhooks
     $ make AR.host="$PWD/build/wrappers/ar.sh" \
         AR.target="$PWD/build/wrappers/ar.sh" \
         BUILDTYPE=Release \
         mod_pagespeed_test pagespeed_automatic_test && \
-      cd ~/mod_pagespeed/src/net/instaweb/automatic && \
+      cd net/instaweb/automatic && \
       make AR.host="$PWD/../../../build/wrappers/ar.sh" \
         AR.target="$PWD/../../../build/wrappers/ar.sh" \
         all
