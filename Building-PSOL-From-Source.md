@@ -1,6 +1,6 @@
 Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/pagespeed/ngx_pagespeed#how-to-build) but if that isn't working for you or you want to make changes that require changing the PSOL core, then you need to build PSOL from source.
 
-First build mod_pagespeed against the current revision we work at:
+First build mod_pagespeed at the tag we currently work at:
 
 ```bash
 $ mkdir -p ~/bin
@@ -9,8 +9,8 @@ $ svn co http://src.chromium.org/svn/trunk/tools/depot_tools
 $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
-$ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
-$ gclient sync --revision src@2748 --force --jobs=1
+$ gclient config http://modpagespeed.googlecode.com/svn/tags/1.5.27.1/src
+$ gclient sync --force --jobs=1
 $ cd src/
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
