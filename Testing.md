@@ -1,6 +1,6 @@
 ## Testing
 
-To run the ngx_pagespeed tests you need to first have [built it] https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to check out mod_pagespeed, but we can take a shortcut and do this the easy way, without gyp, because we don't need any dependencies:
+To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to check out mod_pagespeed, but we can take a shortcut and do this the easy way, without gyp, because we don't need any dependencies:
 
 ```bash
 $ svn checkout https://modpagespeed.googlecode.com/svn/tags/1.5.27.1/ mod_pagespeed
