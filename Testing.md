@@ -1,5 +1,3 @@
-## Testing
-
 To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to check out mod_pagespeed, but we can take a shortcut and do this the easy way, without gyp, because we don't need any dependencies:
 
 ```bash
@@ -70,7 +68,7 @@ you to [submit a bug](https://github.com/pagespeed/ngx_pagespeed/issues/new).
 
 Log files are in `test/tmp/error.log` and `test/tmp/access.log`.
 
-### Testing with memcached
+## Testing with memcached
 
 Start an memcached server:
 
@@ -85,11 +83,33 @@ In `ngx_pagespeed/test/pagespeed_test.conf.template` uncomment:
 
 Then run the system test as above.
 
-### Testing with valgrind
+## Testing with valgrind
 
 If you set the environment variable `USE_VALGRIND=true` then the tests will run
 with valgrind:
 
 ```bash
 USE_VALGRIND=true test/nginx_system_test.sh ...
+```
+
+## Testing with the native fetcher
+
+You can run the whole system test with the native fetcher instead of the serf fetcher:
+
+```bash
+TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false test/nginx_system_test.sh ...
+```
+
+You can also run the test twice, once for each fetcher, serf fetcher first:
+
+```bash
+TEST_NATIVE_FETCHER=true test/nginx_system_test.sh ...
+```
+
+## Manual debugging
+
+If you just want to run some `wget`s against the testing setup you can ask the testing script to quit before actually running any tests, leaving nginx up:
+
+```bash
+RUN_TESTS=true test/nginx_system_test.sh ...
 ```
