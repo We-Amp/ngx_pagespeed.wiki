@@ -100,7 +100,7 @@ You can run the whole system test with the native fetcher instead of the serf fe
 TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false test/nginx_system_test.sh ...
 ```
 
-You can also run the test twice, once for each fetcher, serf fetcher first:
+You can also run all the tests twice, once for each fetcher, serf fetcher first:
 
 ```bash
 TEST_NATIVE_FETCHER=true test/nginx_system_test.sh ...
