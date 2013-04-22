@@ -2,7 +2,9 @@ Code should follow the [Google style guide](http://google-styleguide.googlecode.
 
 The code on the `master` branch should always build, pass tests, and be a jumping off point for anyone else working on ngx_pagespeed.  It builds against a documented version of mod_pagespeed, and contains headers and binaries for that version.
 
-All code changes need to be reviewed by someone else, ideally including someone at a different site.  Work on a change in a branch labeled `yourname-description` (ex: `jefftk-blocking-rewrite`) and push often so that other people can see what you're doing. When you have something ready to merge to `master` create a [pull request](https://help.github.com/articles/using-pull-requests) and notify [ngx-pagespeed-discuss](https://groups.google.com/forum/#!forum/mod-pagespeed-discuss) so we can all look at it.  After approval someone with commit access will squash the branch into a single commit and merge it into `master`.
+All code changes need to be reviewed by someone else, ideally including someone at a different site.  Work on a change in a branch labeled `yourname-description` (ex: `jefftk-blocking-rewrite`) and push often so that other people can see what you're doing.  As master changes, `rebase` your feature branch off of `master`.  This means you'll have to force-push (`git push -f`) but that's safe to do on your own branches.  Just don't force-push on `master`.
+
+When you have something ready to merge to `master` create a [pull request](https://help.github.com/articles/using-pull-requests) and notify [ngx-pagespeed-discuss](https://groups.google.com/forum/#!forum/mod-pagespeed-discuss) so we can all look at it.  After approval someone with commit access will squash the branch into a single commit and merge it into `master`.
 
 Use `cpplint`:
 
