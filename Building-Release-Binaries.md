@@ -17,6 +17,7 @@ On each VM, follow the [build process](https://github.com/pagespeed/ngx_pagespee
       cd net/instaweb/automatic && \
       make AR.host="$PWD/../../../build/wrappers/ar.sh" \
         AR.target="$PWD/../../../build/wrappers/ar.sh" \
+        BUILDTYPE=Release \
         all
 
 Then run a bunch of scps:
