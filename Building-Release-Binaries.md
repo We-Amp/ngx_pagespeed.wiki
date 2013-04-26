@@ -37,7 +37,7 @@ Then on each VM, start over to make Debug builds.  This is:
     $ make clean
     $ cd ~/mod_pagespeed/src
 
-Then run `make` again, as in the build doc, but with `BUILDTYPE=Debug`.  Continue with the doc from there, and when you build in `net/instaweb/automatic` you still don't need a `BUILDTYPE` argument to `make all`.
+Then run `make` again, as in the build doc, but with `BUILDTYPE=Debug`.  Continue with the doc from there, and when you build in `net/instaweb/automatic` you should also use a `BUILDTYPE=Debug` argument with `make all`.
 
 Run the same scps again, this time to `lib/Debug/...`.
 
