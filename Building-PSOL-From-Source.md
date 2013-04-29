@@ -40,7 +40,6 @@ Check out ngx_pagespeed:
 ```bash
 $ cd ~
 $ git clone https://github.com/pagespeed/ngx_pagespeed.git
-$ cd ngx_pagespeed
 ```
 
 Download and build nginx:
