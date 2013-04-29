@@ -41,7 +41,6 @@ Check out ngx_pagespeed:
 $ cd ~
 $ git clone https://github.com/pagespeed/ngx_pagespeed.git
 $ cd ngx_pagespeed
-$ git checkout trunk-tracking
 ```
 
 Download and build nginx:
