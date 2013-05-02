@@ -72,3 +72,11 @@ Then on each VM, start over to make Debug builds.  This is:
 Then run `make` again, as in the build doc, but with `BUILDTYPE=Debug`.  Continue with the doc from there, and when you build in `net/instaweb/automatic` you should also use a `BUILDTYPE=Debug` argument with `make all`.
 
 Run the same scps again, this time to `lib/Debug/...`.
+
+If you built this off of tag 1.2.3.4 then tar it up as:
+
+```bash
+tar -cvzf 1.2.3.4.tar.gz psol/
+```
+
+Now we need to test that our new psol directory works.  If there isn't already a branch for tracking this release, make one and get it building against this svn tag.  Then on both the 64 bit and 32 bit VMs build nginx following the [installation instructions](https://github.com/pagespeed/ngx_pagespeed#readme), using the release-tracking branch and the psol/ you built.  Make sure it [passes tests](https://github.com/pagespeed/ngx_pagespeed/wiki/Testing).  Then repeat the building from the `./configure` step, this time specifying `--with-debug` to make sure that the debug binaries are good too.
