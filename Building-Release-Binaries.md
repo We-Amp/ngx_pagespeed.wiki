@@ -21,15 +21,9 @@ cd ngx_pagespeed
 scripts/prepare_psol.sh /path/to/mod_pagespeed/src/
 ```
 
-This will create a `psol` directory that has headers and a few source files.  Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
+This will create a `psol` directory that has headers and a few source files.
 
-Log into the 32 and 64 bit CentOS vms and run:
-
-```bash
-git clone https://github.com/pagespeed/ngx_pagespeed.git
-cd ngx_pagespeed
-scripts/prepare_psol.sh /path/to/mod_pagespeed/src/
-```
+Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
 
 To build new binaries, get two virtual machines (32bit and 64bit) running old versions of linux.  I'm using ubuntu v8.  Because binaries are forward compatible but not backward compatible, we need to be building on a system with a toolchain at least as old as the one someone might use to try and build against.
 
