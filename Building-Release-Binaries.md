@@ -10,10 +10,8 @@ To check that this worked ok, run:
 
 You should see that both the Debug and Release versions have the right version, which is the version you're trying to release.  If that's 1.5.27.2 you would expect to see:
 
-    /path/to/mod_pagespeed/src/out/Debug/obj/gen/net/instaweb/public/version.h:
-        #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
-    /path/to/mod_pagespeed/src/out/Release/obj/gen/net/instaweb/public/version.h:
-        #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
+    /path/to/mod_pagespeed/src/out/Debug/obj/gen/net/instaweb/public/version.h: #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
+    /path/to/mod_pagespeed/src/out/Release/obj/gen/net/instaweb/public/version.h: #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
 
 Now get an ngx_pagespeed checkout and run `prepare_psol.sh` to get the headers:
 
