@@ -32,3 +32,7 @@ Most of mod_pagespeed's features work in nginx, but a few still need to be porte
 * FetchProxy
   * Undocumented feature used for testing.
   * [Issue #247](https://github.com/pagespeed/ngx_pagespeed/pull/247)
+* FetchWithGzip
+  * Needs to be ported
+  * [Issue #378](https://github.com/pagespeed/ngx_pagespeed/issues/378)
+  * Unfortunately, this is documented as working: https://developers.google.com/speed/docs/mod_pagespeed/system#fetch_with_gzip
