@@ -12,7 +12,7 @@ $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
 $ gclient sync --force --jobs=1
 $ cd src/
-$ svn up -r3121
+$ svn up -r 3121
 $ gclient runhooks
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
@@ -45,27 +45,11 @@ $ cd ~
 $ git clone https://github.com/pagespeed/ngx_pagespeed.git
 ```
 
-Download and build nginx:
+Check out ngx_pagespeed trunk-tracking branch specifically:
 
 ```bash
-$ cd ~
-$ # check http://nginx.org/en/download.html for the latest version
-$ wget http://nginx.org/download/nginx-1.4.1.tar.gz
-$ tar -xvzf nginx-1.4.1.tar.gz
-$ cd nginx-1.4.1/
-$ MOD_PAGESPEED_DIR="$HOME/mod_pagespeed/src" ./configure \
-    --add-module=$HOME/ngx_pagespeed
-$ make install
+$ cd ~/ngx_pagespeed
+$ git checkout trunk-tracking
 ```
 
-This assumes you put everything in your home directory; if not, change paths
-appropriately.  All paths need to be absolute.
-
-For a debug build, remove the `BUILDTYPE=Release` option when running `make
-mod_pagespeed_test pagespeed_automatic_test` and add the flag `--with-debug` to
-`./configure --add-module=...`.
-
-If you're testing this and don't want to install this as root, which is a good
-idea, you can use `--prefix`, as in `./configure
---add-module=... --prefix=$HOME/nginx` and then nginx will install to a single
-directory inside your home directory.
+Continue with the instructions given in the [building PSOL from source page] (https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) for downloading and building nginx.
