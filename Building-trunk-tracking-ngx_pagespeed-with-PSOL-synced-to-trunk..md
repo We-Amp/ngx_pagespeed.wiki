@@ -13,7 +13,6 @@ $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
 $ gclient sync --force --jobs=1
 $ cd src/
 $ svn up -r 3121
-$ gclient runhooks
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
        BUILDTYPE=Release \
