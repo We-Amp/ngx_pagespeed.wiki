@@ -1,4 +1,4 @@
-The `psol/` directory includes just the parts of mod_pagespeed we need in order to build.  By preparing it for people we can let others build with a much simpler flow.
+The `psol/` directory includes just the parts of mod_pagespeed that ports need in order to build.  By preparing it for people we can let others build with a much simpler flow.
 
 First we take a mod_pagespeed checkout and extract the headers and a few source files into a new `psol` directory.  Check out mod_pagespeed off of the tag in question (with 
 
