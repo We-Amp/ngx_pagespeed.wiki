@@ -1,6 +1,6 @@
 The `psol/` directory includes just the parts of mod_pagespeed that ports need in order to build.  By preparing it for people we can let others build with a much simpler flow.
 
-First we take a mod_pagespeed checkout and extract the headers and a few source files into a new `psol` directory. Prepare a local mod_pagespeed checkout and build it.  Follow [build from source](https://developers.google.com/speed/docs/mod_pagespeed/build_from_source) using `gclient config http://modpagespeed.googlecode.com/svn/tags/YOURTAG/src`.  Run the build process twice, once with BUILDTYPE=Debug and once with BUILDTYPE=Release.
+First we take a mod_pagespeed checkout and extract the headers and a few source files into a new `psol` directory. Prepare a local mod_pagespeed checkout and build it.  Follow [build from trunk tracking](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-trunk-tracking-ngx_pagespeed-with-PSOL-synced-to-trunk) using `gclient config http://modpagespeed.googlecode.com/svn/tags/YOURTAG/src`.  Run the build process twice, once with BUILDTYPE=Debug and once with BUILDTYPE=Release.
 
 To check that this worked ok, run:
 
