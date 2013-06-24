@@ -41,7 +41,7 @@ Check out ngx_pagespeed:
 
 ```bash
 $ cd ~
-$ git clone https://github.com/pagespeed/ngx_pagespeed.git
+$ git clone git@github.com:pagespeed/ngx_pagespeed.git
 ```
 
 Check out ngx_pagespeed trunk-tracking branch specifically:
