@@ -24,21 +24,7 @@ This will create a `psol` directory that has headers and a few source files.
 
 Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
 
-On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) stopping once you have `pagespeed_automatic.a`.  Specify `BUILDTYPE=Release`.  If you've already done this, and are just updating for a new release of binaries, you can follow a simpler process:
-
-    $ cd mod_pagespeed/src/
-    $ svn switch http://modpagespeed.googlecode.com/svn/tags/X.Y.ZZ.W/src
-    $ export PATH=$PATH:~/bin/depot_tools
-    $ gclient runhooks
-    $ make AR.host="$PWD/build/wrappers/ar.sh" \
-        AR.target="$PWD/build/wrappers/ar.sh" \
-        BUILDTYPE=Release \
-        mod_pagespeed_test pagespeed_automatic_test && \
-      cd net/instaweb/automatic && \
-      make AR.host="$PWD/../../../build/wrappers/ar.sh" \
-        AR.target="$PWD/../../../build/wrappers/ar.sh" \
-        BUILDTYPE=Release \
-        all
+On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) stopping once you have `pagespeed_automatic.a`.  Specify `BUILDTYPE=Release`.
 
 Now the two VMs have all the Release binaries built.  Run a bunch of scps to get them down to your system:
 
