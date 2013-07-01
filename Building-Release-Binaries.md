@@ -1,6 +1,6 @@
 The `psol/` directory includes just the parts of mod_pagespeed that ports need in order to build.  By preparing it for people we can let others build with a much simpler flow.
 
-First we take a mod_pagespeed checkout and extract the headers and a few source files into a new `psol` directory. Prepare a local mod_pagespeed checkout and build it.  Follow [build from trunk tracking](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-trunk-tracking-ngx_pagespeed-with-PSOL-synced-to-trunk) using `gclient config http://modpagespeed.googlecode.com/svn/tags/YOURTAG/src`.  Run the build process twice, once with BUILDTYPE=Debug and once with BUILDTYPE=Release.
+First we take a mod_pagespeed checkout and extract the headers and a few source files into a new `psol` directory. Prepare a local mod_pagespeed checkout and build it.  Follow [build psol from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) but stop when it asks you to check out ngx_pagespeed.  You'll need to change the tag in the `gclient config` to the one of the release you're doing.  Run the build process twice, once with BUILDTYPE=Debug and once with BUILDTYPE=Release.
 
 To check that this worked ok, run:
 
@@ -11,19 +11,18 @@ You should see that both the Debug and Release versions have the right version, 
     /path/to/mod_pagespeed/src/out/Debug/obj/gen/net/instaweb/public/version.h: #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
     /path/to/mod_pagespeed/src/out/Release/obj/gen/net/instaweb/public/version.h: #define MOD_PAGESPEED_VERSION_STRING "1.5.27.2"
 
-Now get an ngx_pagespeed checkout and run `prepare_psol.sh` to get the headers:
+Now get an ngx_pagespeed checkout and run the trunk-tracking version of `prepare_psol.sh` to get the headers:
 
 ```bash
 git clone https://github.com/pagespeed/ngx_pagespeed.git
 cd ngx_pagespeed
+git checkout trunk-tracking
 scripts/prepare_psol.sh /path/to/mod_pagespeed/src/
 ```
 
 This will create a `psol` directory that has headers and a few source files.
 
 Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
-
-To build new binaries, get two virtual machines (32bit and 64bit) running old versions of linux.  I'm using ubuntu v8.  Because binaries are forward compatible but not backward compatible, we need to be building on a system with a toolchain at least as old as the one someone might use to try and build against.
 
 On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) stopping once you have `pagespeed_automatic.a`.  Specify `BUILDTYPE=Release`.  If you've already done this, and are just updating for a new release of binaries, you can follow a simpler process:
 
