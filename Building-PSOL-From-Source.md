@@ -31,11 +31,8 @@ $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
        BUILDTYPE=Release \
        AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
-       all
+       build_libraries
 ```
-
-While `make all` will always report an error, as long as it creates
-`pagespeed_automatic.a` you have what you need.
 
 Check out ngx_pagespeed:
 
