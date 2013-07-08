@@ -34,6 +34,8 @@ $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
        all
 ```
 
+While `make all` will always report an error, as long as it creates `pagespeed_automatic.a` you have what you need.
+
 Check out ngx_pagespeed:
 
 ```bash
