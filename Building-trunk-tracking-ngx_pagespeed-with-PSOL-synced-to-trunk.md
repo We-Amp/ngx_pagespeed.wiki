@@ -15,7 +15,7 @@ $ cd src/
 $ svn up -r 3485
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
-       BUILDTYPE=Release \
+       BUILDTYPE=Debug \
        mod_pagespeed_test pagespeed_automatic_test
 ```
 
@@ -31,6 +31,7 @@ $ cd ~/mod_pagespeed/src/net/instaweb/automatic
 $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
        AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
+       BUILDTYPE=Debug \
        all
 ```
 
