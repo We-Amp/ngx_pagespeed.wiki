@@ -12,7 +12,7 @@ $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
 $ gclient sync --force --jobs=1
 $ cd src/
-$ svn up -r 3193
+$ svn up -r 3485
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
        BUILDTYPE=Release \
