@@ -59,6 +59,8 @@ $ make install
 This assumes you put everything in your home directory; if not, change paths
 appropriately.  All paths need to be absolute.
 
+If `./configure` fails, check the error log in `obj/autoconf.err` for details.
+
 For a debug build, remove the `BUILDTYPE=Release` option when running `make
 mod_pagespeed_test pagespeed_automatic_test` and add the flag `--with-debug` to
 `./configure --add-module=...`.
