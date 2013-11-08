@@ -8,5 +8,5 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 6. When those are merged and pushed github will automatically generate   https://github.com/pagespeed/ngx_pagespeed/archive/release-VERSION-beta.zip
 7. Follow the build instructions from a user's perspective to make sure everything works.  Then follow them on ngxpagespeed.com.
 8. `git checkout release-VERSION-beta`
-9. `git tag -a vVERSION-beta -m "Release VERSION beta"`
+9. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
 10. You're ready to announce the release!
