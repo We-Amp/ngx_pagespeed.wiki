@@ -27,7 +27,7 @@ Then build the pagespeed optimization library:
 
 ```bash
 $ cd ~/mod_pagespeed/src/net/instaweb/automatic
-$ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
+$ make CXXFLAGS="" \
        BUILDTYPE=Release \
        AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
