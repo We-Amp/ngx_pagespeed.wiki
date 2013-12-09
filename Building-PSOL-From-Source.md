@@ -61,8 +61,7 @@ appropriately.  All paths need to be absolute.
 
 If `./configure` fails, check the error log in `obj/autoconf.err` for details.
 
-For a debug build, remove the `BUILDTYPE=Release` option when running `make
-mod_pagespeed_test pagespeed_automatic_test` and add the flag `--with-debug` to
+For a debug build change `BUILDTYPE=Release` to `BUILDTYPE=Debug` and add the flag `--with-debug` to
 `./configure --add-module=...`.
 
 If you're testing this and don't want to install this as root, which is a good
