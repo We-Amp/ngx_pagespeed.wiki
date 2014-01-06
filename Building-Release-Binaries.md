@@ -16,9 +16,11 @@ Now get an ngx_pagespeed checkout and run the trunk-tracking version of `prepar
 ```bash
 git clone https://github.com/pagespeed/ngx_pagespeed.git
 cd ngx_pagespeed
-git checkout trunk-tracking
+git checkout [branch]
 scripts/prepare_psol.sh /path/to/mod_pagespeed/src/
 ```
+
+If you're making a normal release then `[branch]` would be `trunk-tracking`.  If you're making a point release, like 1.7.30.2 to update 1.7.30.1, then `[branch]` would be the branch name of the previous release in that series, like `release-1.7.30.1-beta`.
 
 This will create a `psol` directory that has headers and a few source files.
 
