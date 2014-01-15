@@ -10,3 +10,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 8. `git checkout release-VERSION-beta`
 9. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
 10. You're ready to announce the release!
+
+If you're doing a point release, that is a release based off of another release, like "1.7.30.2" based on "1.7.30.1" the steps are a little different:
+
+1. Check out release-PREVVERSION-beta (If making 1.7.30.8 the PREVVERSION would be 1.7.30.7.)
