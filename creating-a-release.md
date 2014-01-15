@@ -13,7 +13,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
    ```
 7. Run the tests again with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 8  Run steps 7 and 8 again with USE_VALGRIND=true.
-9. If you made any changes in step 5 or in response to failing tests, send your changes out for review as a pull request against `release-VERSION-beta`.
+9. If you made any changes in step 5 or in response to failing tests, send your changes out for review as a pull request against `release-VERSION-beta`: https://github.com/pagespeed/ngx_pagespeed/compare/release-VERSION-beta...USERNAME-prepare-release-VERSION-beta
 10. When those are merged and pushed github will automatically generate   https://github.com/pagespeed/ngx_pagespeed/archive/release-VERSION-beta.zip
 11. `git checkout release-VERSION-beta`
 12. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
