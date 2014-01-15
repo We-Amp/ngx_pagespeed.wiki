@@ -13,14 +13,14 @@
    ```
 
 2. Build the pagespeed optimization library:
-
-    $ cd ~/mod_pagespeed/src/net/instaweb/automatic
-    $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
-           BUILDTYPE=Debug \
-           AR.host="$PWD/../../../build/wrappers/ar.sh" \
-           AR.target="$PWD/../../../build/wrappers/ar.sh" \
-           all
-
+   ```
+   $ cd ~/mod_pagespeed/src/net/instaweb/automatic
+   $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
+          BUILDTYPE=Debug \
+          AR.host="$PWD/../../../build/wrappers/ar.sh" \
+          AR.target="$PWD/../../../build/wrappers/ar.sh" \
+          all
+   ```
 3. Check out ngx_pagespeed:
 
     $ git clone https://github.com/pagespeed/ngx_pagespeed.git
