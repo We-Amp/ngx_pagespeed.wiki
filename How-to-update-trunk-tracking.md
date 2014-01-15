@@ -44,7 +44,7 @@
    ```
    $ cd /path/to/ngx_pagespeed
    $ popd ; pushd /path/to/nginx-trunk && make clean ; \
-     MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" ./configure \
+     MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" auto/configure \
        --add-module="/path/to/ngx_pagespeed" \
        --prefix="/path/to/ngx_pagespeed_testing" \
        --add-module="/path/to/ngx_cache_purge" \
