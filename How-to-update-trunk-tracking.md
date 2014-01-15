@@ -12,7 +12,7 @@
    ```
 2. Build the pagespeed optimization library:
    ```
-   $ cd ~/mod_pagespeed/src/net/instaweb/automatic
+   $ cd net/instaweb/automatic
    $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
           BUILDTYPE=Debug \
           AR.host="$PWD/../../../build/wrappers/ar.sh" \
