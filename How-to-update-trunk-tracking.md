@@ -38,6 +38,9 @@
    $ unzip tip.zip
    $ mv nginx-[somehash]/ nginx-trunk
    ```
+
+   We're using nginx trunk so we don't repeat [Issue 578](https://github.com/pagespeed/ngx_pagespeed/issues/578) which was caused by us not compiling against a new nginx release.
+
 7. Look through the changes to mod_pagespeed since the svn revision you looked up in step 5.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, just the ones touching the apache/ directory.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
 
 8. Build ngx_pagespeed:
@@ -50,6 +53,8 @@
        --with-debug
    $ make && make install
    ```
+
+   Note that this is `auto/configure` not the usual `./configure`.
 9. Once it's building, run tests:
    ```
    $ cd /path/to/ngx_pagespeed
