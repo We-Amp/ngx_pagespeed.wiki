@@ -68,4 +68,4 @@
 
 11. Repeat steps 9 and 10 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 
-12. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking`.
+12. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
