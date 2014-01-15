@@ -1,14 +1,16 @@
 1. Check out mod_pagespeed trunk and [build it from source](https://developers.google.com/speed/pagespeed/module/build_mod_pagespeed_from_source):
 
-       $ mkdir mod_pagespeed
-       $ cd mod_pagespeed
-       $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
-       $ gclient sync --force --jobs=1
-       $ cd src/
-       $ make AR.host="$PWD/build/wrappers/ar.sh" \
-              AR.target="$PWD/build/wrappers/ar.sh" \
-              BUILDTYPE=Debug \
-              mod_pagespeed_test pagespeed_automatic_test
+   ```
+   $ mkdir mod_pagespeed
+   $ cd mod_pagespeed
+   $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
+   $ gclient sync --force --jobs=1
+   $ cd src/
+   $ make AR.host="$PWD/build/wrappers/ar.sh" \
+          AR.target="$PWD/build/wrappers/ar.sh" \
+          BUILDTYPE=Debug \
+          mod_pagespeed_test pagespeed_automatic_test
+   ```
 
 2. Build the pagespeed optimization library:
 
