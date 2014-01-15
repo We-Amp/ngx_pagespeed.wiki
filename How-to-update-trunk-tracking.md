@@ -42,20 +42,20 @@
 
 8. Build ngx_pagespeed:
    ```
-   $ cd /path/to/ngx_pagespeed
-   $ popd ; pushd /path/to/nginx-trunk && make clean ; \
-     MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" auto/configure \
+   $ cd /path/to/nginx-trunk
+   $ MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" auto/configure \
        --add-module="/path/to/ngx_pagespeed" \
        --prefix="/path/to/ngx_pagespeed_testing" \
        --add-module="/path/to/ngx_cache_purge" \
        --with-debug
+   $ make && make install
    ```
 9. Once it's building, run tests:
    ```
-   $ popd ; pushd /path/to/nginx-trunk && \
-       make && make install && popd && \
-       RUN_TESTS=true \
-       USE_VALGRIND=false test/run_tests.sh 8050 8051 \
+   $ cd /path/to/ngx_pagespeed
+   $ RUN_TESTS=true \
+     USE_VALGRIND=false \
+     test/run_tests.sh 8050 8051 \
        /path/to/mod_pagespeed/
        /path/to/ngx_pagespeed_testing/sbin/nginx
    ```
