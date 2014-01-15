@@ -1,0 +1,66 @@
+1. Check out mod_pagespeed trunk and [build it from source](https://developers.google.com/speed/pagespeed/module/build_mod_pagespeed_from_source):
+
+    $ mkdir mod_pagespeed
+    $ cd mod_pagespeed
+    $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
+    $ gclient sync --force --jobs=1
+    $ cd src/
+    $ make AR.host="$PWD/build/wrappers/ar.sh" \
+           AR.target="$PWD/build/wrappers/ar.sh" \
+           BUILDTYPE=Debug \
+           mod_pagespeed_test pagespeed_automatic_test
+
+2. Build the pagespeed optimization library:
+
+    $ cd ~/mod_pagespeed/src/net/instaweb/automatic
+    $ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
+           BUILDTYPE=Debug \
+           AR.host="$PWD/../../../build/wrappers/ar.sh" \
+           AR.target="$PWD/../../../build/wrappers/ar.sh" \
+           all
+
+3. Check out ngx_pagespeed:
+
+    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
+    $ git checkout -b yourname-trunk-tracking
+
+4. Checkout ngx_cache_purge (required for testing):
+
+    $ git clone https://github.com/FRiCKLE/ngx_cache_purge.git
+
+5. Figure what svn revision trunk-tracking was last updated against:
+
+    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
+
+6. Download out nginx trunk:
+
+    $ wget http://hg.nginx.org/nginx/archive/tip.zip
+    $ unzip tip.zip
+    $ mv nginx-[somehash]/ nginx-trunk
+
+7. Look through the changes to mod_pagespeed since the svn revision you looked up in step 5.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, just the ones touching the apache/ directory.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
+
+8. Build ngx_pagespeed:
+
+    $ cd /path/to/ngx_pagespeed
+    $ popd ; pushd /path/to/nginx-trunk && make clean ; \
+      MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" ./configure \
+        --add-module="/path/to/ngx_pagespeed" \
+        --prefix="/path/to/ngx_pagespeed_testing" \
+        --add-module="/path/to/ngx_cache_purge" \
+        --with-debug
+
+9. Once it's building, run tests:
+
+    $ popd ; pushd /path/to/nginx-trunk && \
+      make && make install && popd && \
+      RUN_TESTS=true \
+      USE_VALGRIND=false test/run_tests.sh 8050 8051 \
+      /path/to/mod_pagespeed/
+      /path/to/ngx_pagespeed_testing/sbin/nginx
+
+10. Once it's passing tests, repeat step 9 with `USE_VALGRIND=true`.
+
+11. Repeat steps 9 and 10 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
+
+12. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking`.
