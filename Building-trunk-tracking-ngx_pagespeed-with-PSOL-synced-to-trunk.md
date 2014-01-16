@@ -15,7 +15,7 @@ $ cd src/
 $ svn up -r 3537
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
-       BUILDTYPE=Debug \
+       BUILDTYPE=Release \
        mod_pagespeed_test pagespeed_automatic_test
 ```
 
@@ -28,14 +28,11 @@ Then build the pagespeed optimization library:
 
 ```bash
 $ cd ~/mod_pagespeed/src/net/instaweb/automatic
-$ make CXXFLAGS="-DSERF_HTTPS_FETCHING=0" \
-       AR.host="$PWD/../../../build/wrappers/ar.sh" \
+$ make AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
-       BUILDTYPE=Debug \
+       BUILDTYPE=Release \
        all
 ```
-
-While `make all` will always report an error, as long as it creates `pagespeed_automatic.a` you have what you need.
 
 Check out ngx_pagespeed:
 
