@@ -27,7 +27,7 @@ you run into trouble, or ask for help on the mailing list.)
 Then build the pagespeed optimization library:
 
 ```bash
-$ cd ~/mod_pagespeed/src/net/instaweb/automatic
+$ cd net/instaweb/automatic
 $ make AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
        BUILDTYPE=Release \
