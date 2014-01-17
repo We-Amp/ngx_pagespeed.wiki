@@ -60,7 +60,7 @@
    $ RUN_TESTS=true \
      USE_VALGRIND=false \
      test/run_tests.sh 8050 8051 \
-       /path/to/mod_pagespeed/
+       /path/to/mod_pagespeed/ \
        /path/to/ngx_pagespeed_testing/sbin/nginx
    ```
 10. Once it's passing tests, repeat step 9 with `USE_VALGRIND=true`.
