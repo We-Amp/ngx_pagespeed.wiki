@@ -10,6 +10,7 @@
           BUILDTYPE=Debug \
           mod_pagespeed_test pagespeed_automatic_test
    ```
+
 2. Build the pagespeed optimization library:
    ```
    $ cd net/instaweb/automatic
@@ -18,6 +19,7 @@
           AR.target="$PWD/../../../build/wrappers/ar.sh" \
           all
    ```
+   a
 3. Check out ngx_pagespeed:
    ```
    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
@@ -31,7 +33,7 @@
    ```
    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
    ```
-6. Download out nginx trunk:
+6. Download nginx trunk:
    ```
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
    $ unzip tip.zip
