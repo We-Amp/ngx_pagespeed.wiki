@@ -19,20 +19,23 @@
           AR.target="$PWD/../../../build/wrappers/ar.sh" \
           all
    ```
-   a
+
 3. Check out ngx_pagespeed:
    ```
    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
    $ git checkout -b yourname-trunk-tracking
    ```
+
 4. Checkout ngx_cache_purge (required for testing):
    ```
    $ git clone https://github.com/FRiCKLE/ngx_cache_purge.git
    ```
+
 5. Figure what svn revision trunk-tracking was last updated against:
    ```
    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
    ```
+
 6. Download nginx trunk:
    ```
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
@@ -65,6 +68,7 @@
        /path/to/mod_pagespeed/ \
        /path/to/ngx_pagespeed_testing/sbin/nginx
    ```
+
 10. Once it's passing tests, repeat step 9 with `USE_VALGRIND=true`.
 
 11. Repeat steps 9 and 10 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
