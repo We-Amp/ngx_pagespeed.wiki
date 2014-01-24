@@ -1,5 +1,14 @@
+1. Make a directory to do work in:
+   ```
+   $ WORKDIR="$HOME/update-nginx"
+   $ mkdir "$WORKDIR"
+   $ mkdir "$WORKDIR/testing"
+   ```
+   Note: `$WORKDIR` needs to be a full path, starting with `/`, or else nginx's `make` will complain.
+
 1. Check out mod_pagespeed trunk and [build it from source](https://developers.google.com/speed/pagespeed/module/build_mod_pagespeed_from_source):
    ```
+   $ cd "$WORKDIR"
    $ mkdir mod_pagespeed
    $ cd mod_pagespeed
    $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
@@ -13,7 +22,7 @@
 
 2. Build the pagespeed optimization library:
    ```
-   $ cd net/instaweb/automatic
+   $ cd "$WORKDIR/mod_pagespeed/net/instaweb/automatic"
    $ make BUILDTYPE=Debug \
           AR.host="$PWD/../../../build/wrappers/ar.sh" \
           AR.target="$PWD/../../../build/wrappers/ar.sh" \
@@ -22,22 +31,26 @@
 
 3. Check out ngx_pagespeed:
    ```
+   $ cd "$WORKDIR"
    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
    $ git checkout -b yourname-trunk-tracking
    ```
 
 4. Checkout ngx_cache_purge (required for testing):
    ```
+   $ cd "$WORKDIR"
    $ git clone https://github.com/FRiCKLE/ngx_cache_purge.git
    ```
 
 5. Figure what svn revision trunk-tracking was last updated against:
    ```
+   $ cd "$WORKDIR/ngx_pagespeed"
    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
    ```
 
 6. Download nginx trunk:
    ```
+   $ cd "$WORKDIR"
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
    $ unzip tip.zip
    $ mv nginx-[somehash]/ nginx-trunk
@@ -49,11 +62,11 @@
 
 8. Build ngx_pagespeed:
    ```
-   $ cd /path/to/nginx-trunk
-   $ MOD_PAGESPEED_DIR="/path/to/mod_pagespeed/src" auto/configure \
-       --add-module="/path/to/ngx_pagespeed" \
-       --prefix="/path/to/ngx_pagespeed_testing" \
-       --add-module="/path/to/ngx_cache_purge" \
+   $ cd "$WORKDIR/nginx-trunk"
+   $ MOD_PAGESPEED_DIR="$WORKDIR/mod_pagespeed/src" auto/configure \
+       --add-module="$WORKDIR/ngx_pagespeed" \
+       --prefix="$WORKDIR/testing" \
+       --add-module="$WORKDIR/ngx_cache_purge" \
        --with-debug
    $ make && make install
    ```
@@ -61,12 +74,12 @@
    Note that this is `auto/configure` not the usual `./configure`.
 9. Once it's building, run tests:
    ```
-   $ cd /path/to/ngx_pagespeed
+   $ cd "$WORKDIR/ngx_pagespeed"
    $ RUN_TESTS=true \
      USE_VALGRIND=false \
      test/run_tests.sh 8050 8051 \
-       /path/to/mod_pagespeed/ \
-       /path/to/ngx_pagespeed_testing/sbin/nginx
+       "$WORKDIR/mod_pagespeed/" \
+       "$WORKDIR/testing/sbin/nginx"
    ```
 
 10. Once it's passing tests, repeat step 9 with `USE_VALGRIND=true`.
