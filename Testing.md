@@ -1,7 +1,7 @@
 To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to check out mod_pagespeed, but we can take a shortcut and do this the easy way, without gyp, because we don't need any dependencies:
 
 ```bash
-$ svn checkout https://modpagespeed.googlecode.com/svn/tags/1.6.29.5/ mod_pagespeed
+$ svn checkout https://modpagespeed.googlecode.com/svn/tags/1.7.30.3/ mod_pagespeed
 ```
 
 Then run:
@@ -31,21 +31,14 @@ This should print out a lot of lines like:
 and then eventually:
 
     Failing Tests:
-      In-place resource optimization
-      In-place resource optimization
-      In-place resource optimization
-      compression is enabled for rewritten JS.
-      compression is enabled for rewritten JS.
+      IPRO-optimized resources should have fixed size, not chunked.
+      IPRO-optimized resources should have fixed size, not chunked.
+      IPRO-optimized resources should have fixed size, not chunked.
+      IPRO-optimized resources should have fixed size, not chunked.
     FAIL.
     With serf fetcher setup.
 
-Each of these failed tests is a known issue:
- - [In-place resource
-   optimization](https://github.com/pagespeed/ngx_pagespeed/issues/42)
- - [compression is enabled for rewritten JS.](
-    https://github.com/pagespeed/ngx_pagespeed/issues/70)
-   - If you're running a version of nginx without etag support (pre-1.3.3) you
-     won't see this issue, which is fine.
+Each of these failed tests is a known issue.
 
 If it fails with:
 
