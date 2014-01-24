@@ -1,4 +1,4 @@
-0. Make a directory to do work in:
+1. Make a directory to do work in:
    ```
    $ WORKDIR="$HOME/update-nginx"
    $ mkdir "$WORKDIR"
@@ -6,7 +6,7 @@
    ```
    Note: `$WORKDIR` needs to be a full path, starting with `/`, or else nginx's `make` will complain.
 
-1. Check out mod_pagespeed trunk and [build it from source](https://developers.google.com/speed/pagespeed/module/build_mod_pagespeed_from_source):
+2. Check out mod_pagespeed trunk and [build it from source](https://developers.google.com/speed/pagespeed/module/build_mod_pagespeed_from_source):
    ```
    $ cd "$WORKDIR"
    $ mkdir mod_pagespeed
@@ -20,7 +20,7 @@
           mod_pagespeed_test pagespeed_automatic_test
    ```
 
-2. Build the pagespeed optimization library:
+3. Build the pagespeed optimization library:
    ```
    $ cd "$WORKDIR/mod_pagespeed/net/instaweb/automatic"
    $ make BUILDTYPE=Debug \
@@ -29,26 +29,26 @@
           all
    ```
 
-3. Check out ngx_pagespeed:
+4. Check out ngx_pagespeed:
    ```
    $ cd "$WORKDIR"
    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
    $ git checkout -b yourname-trunk-tracking
    ```
 
-4. Checkout ngx_cache_purge (required for testing):
+5. Checkout ngx_cache_purge (required for testing):
    ```
    $ cd "$WORKDIR"
    $ git clone https://github.com/FRiCKLE/ngx_cache_purge.git
    ```
 
-5. Figure what svn revision trunk-tracking was last updated against:
+6. Figure what svn revision trunk-tracking was last updated against:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
    ```
 
-6. Download nginx trunk:
+7. Download nginx trunk:
    ```
    $ cd "$WORKDIR"
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
@@ -58,9 +58,9 @@
 
    We're using nginx trunk so we don't repeat [Issue 578](https://github.com/pagespeed/ngx_pagespeed/issues/578) which was caused by us not compiling against a new nginx release.
 
-7. Look through the changes to mod_pagespeed since the svn revision you looked up in step 5.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
+8. Look through the changes to mod_pagespeed since the svn revision you looked up in step 6.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
 
-8. Build ngx_pagespeed:
+9. Build ngx_pagespeed:
    ```
    $ cd "$WORKDIR/nginx-trunk"
    $ MOD_PAGESPEED_DIR="$WORKDIR/mod_pagespeed/src" auto/configure \
@@ -72,7 +72,7 @@
    ```
 
    Note that this is `auto/configure` not the usual `./configure`.
-9. Once it's building, run tests:
+10. Once it's building, run tests:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
    $ RUN_TESTS=true \
@@ -82,8 +82,8 @@
        "$WORKDIR/testing/sbin/nginx"
    ```
 
-10. Once it's passing tests, repeat step 9 with `USE_VALGRIND=true`.
+11. Once it's passing tests, repeat step 10 with `USE_VALGRIND=true`.
 
-11. Repeat steps 9 and 10 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
+12. Repeat steps 10 and 11 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 
-12. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
+13. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
