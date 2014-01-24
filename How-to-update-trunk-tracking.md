@@ -1,4 +1,4 @@
-1. Make a directory to do work in:
+0. Make a directory to do work in:
    ```
    $ WORKDIR="$HOME/update-nginx"
    $ mkdir "$WORKDIR"
