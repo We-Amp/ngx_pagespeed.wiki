@@ -92,6 +92,7 @@
 11. Once it's building, run tests:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
+   $ php-cgi -b 127.0.0.1:9000 &
    $ RUN_TESTS=true \
      USE_VALGRIND=false \
      test/run_tests.sh 8050 8051 \
