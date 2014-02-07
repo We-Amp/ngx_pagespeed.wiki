@@ -53,6 +53,7 @@
    $ make install
    $ cd "$WORKDIR" 
    ```
+   Note that the path to the set-misc-nginx-module will look something like "$WORKDIR/ngx_openresty-VERSION/build/set-misc-nginx-module-<some-revision-number>" and the path to ngx-devel-kit will look something like "$WORKDIR/ngx_openresty-VERSION/build/ngx-devel-kit-<some-revision-number>"
 6. Figure what svn revision trunk-tracking was last updated against:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
