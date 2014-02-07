@@ -43,6 +43,16 @@
    $ git clone https://github.com/FRiCKLE/ngx_cache_purge.git
    ```
 
+6. Checkout ngx_set_misc (required for testing):
+   Download the version of ngx_openresty which matches your nginx version at http://openresty.org/#Download
+   ```
+   $ tar xzvf ngx_openresty-VERSION.tar.gz
+   $ cd ngx_openresty-VERSION/
+   $ ./configure --with-luajit
+   $ make
+   $ make install
+   $ cd "$WORKDIR" 
+   ```
 6. Figure what svn revision trunk-tracking was last updated against:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
@@ -68,6 +78,8 @@
        --add-module="$WORKDIR/ngx_pagespeed" \
        --prefix="$WORKDIR/testing" \
        --add-module="$WORKDIR/ngx_cache_purge" \
+       --add-module=/path/to/ngx_devel_kit \
+       --add-module=/path/to/set-misc-nginx-module \
        --with-debug
    $ make && make install
    ```
