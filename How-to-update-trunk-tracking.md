@@ -54,13 +54,14 @@
    $ cd "$WORKDIR" 
    ```
    Note that the path to the set-misc-nginx-module will look something like "$WORKDIR/ngx_openresty-VERSION/build/set-misc-nginx-module-<some-revision-number>" and the path to ngx-devel-kit will look something like "$WORKDIR/ngx_openresty-VERSION/build/ngx-devel-kit-<some-revision-number>"
-6. Figure what svn revision trunk-tracking was last updated against:
+
+7. Figure what svn revision trunk-tracking was last updated against:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
    $ git log # look for a comment like `trunk-tracking: update from r3677 to r3696`
    ```
 
-7. Download nginx trunk:
+8. Download nginx trunk:
    ```
    $ cd "$WORKDIR"
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
@@ -70,9 +71,9 @@
 
    We're using nginx trunk so we don't repeat [Issue 578](https://github.com/pagespeed/ngx_pagespeed/issues/578) which was caused by us not compiling against a new nginx release.
 
-8. Look through the changes to mod_pagespeed since the svn revision you looked up in step 6.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
+9. Look through the changes to mod_pagespeed since the svn revision you looked up in step 6.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
 
-9. Build ngx_pagespeed:
+10. Build ngx_pagespeed:
    ```
    $ cd "$WORKDIR/nginx-trunk"
    $ MOD_PAGESPEED_DIR="$WORKDIR/mod_pagespeed/src" auto/configure \
@@ -86,7 +87,8 @@
    ```
 
    Note that this is `auto/configure` not the usual `./configure`.
-10. Once it's building, run tests:
+
+11. Once it's building, run tests:
    ```
    $ cd "$WORKDIR/ngx_pagespeed"
    $ RUN_TESTS=true \
@@ -96,8 +98,8 @@
        "$WORKDIR/testing/sbin/nginx"
    ```
 
-11. Once it's passing tests, repeat step 10 with `USE_VALGRIND=true`.
+12. Once it's passing tests, repeat step 10 with `USE_VALGRIND=true`.
 
-12. Repeat steps 10 and 11 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
+13. Repeat steps 11 and 12 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 
-13. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
+14. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
