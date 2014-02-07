@@ -22,7 +22,7 @@
 
 3. Build the pagespeed optimization library:
    ```
-   $ cd "$WORKDIR/mod_pagespeed/net/instaweb/automatic"
+   $ cd "$WORKDIR/mod_pagespeed/src/net/instaweb/automatic"
    $ make BUILDTYPE=Debug \
           AR.host="$PWD/../../../build/wrappers/ar.sh" \
           AR.target="$PWD/../../../build/wrappers/ar.sh" \
