@@ -45,10 +45,9 @@
    ```
 
 6. Checkout ngx_set_misc (required for testing):
-   Download the version of ngx_openresty which matches your nginx version at http://openresty.org/#Download
    ```
    $ cd "$WORKDIR"
-   $ wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz
+   $ wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz  # check http://openresty.org/#Download
    $ tar xzvf ngx_openresty-*.tar.gz
    $ cd ngx_openresty-*/
    $ ./configure --with-luajit
