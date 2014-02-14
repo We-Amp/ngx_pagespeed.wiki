@@ -67,7 +67,7 @@
    $ cd "$WORKDIR"
    $ wget http://hg.nginx.org/nginx/archive/tip.zip
    $ unzip tip.zip
-   $ mv nginx-[somehash]/ nginx-trunk
+   $ mv nginx-????????????/ nginx-trunk
    ```
 
    We're using nginx trunk so we don't repeat [Issue 578](https://github.com/pagespeed/ngx_pagespeed/issues/578) which was caused by us not compiling against a new nginx release.
