@@ -53,8 +53,9 @@
    $ cd ngx_openresty-*/
    $ ./configure --with-luajit
    $ make
+   $ SET_MISC_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/set-misc-nginx-module-*/)
+   $ NGX_DEVEL_KIT=$(echo $WORKDIR/ngx_openresty-*/build/ngx_devel_kit-*/)
    ```
-   Note that the path to the set-misc-nginx-module will look something like "$WORKDIR/ngx_openresty-VERSION/build/set-misc-nginx-module-&lt;some-revision-number&gt;" and the path to ngx-devel-kit will look something like "$WORKDIR/ngx_openresty-VERSION/build/ngx-devel-kit-&lt;some-revision-number&gt;"
 
 7. Figure what svn revision trunk-tracking was last updated against:
    ```
@@ -81,8 +82,8 @@
        --add-module="$WORKDIR/ngx_pagespeed" \
        --prefix="$WORKDIR/testing" \
        --add-module="$WORKDIR/ngx_cache_purge" \
-       --add-module=/path/to/ngx_devel_kit \
-       --add-module=/path/to/set-misc-nginx-module \
+       --add-module="$SET_MISC_MODULE" \
+       --add-module="$NGX_DEVEL_KIT" \
        --with-debug
    $ make && make install
    ```
