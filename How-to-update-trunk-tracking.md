@@ -51,7 +51,7 @@
    $ tar xzvf ngx_openresty-*.tar.gz
    $ cd ngx_openresty-*/
    $ ./configure --with-luajit
-   $ make
+   $ make # no need to "make install"
    $ SET_MISC_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/set-misc-nginx-module-*/)
    $ NGX_DEVEL_KIT=$(echo $WORKDIR/ngx_openresty-*/build/ngx_devel_kit-*/)
    ```
