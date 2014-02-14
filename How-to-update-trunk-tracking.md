@@ -48,12 +48,11 @@
    Download the version of ngx_openresty which matches your nginx version at http://openresty.org/#Download
    ```
    $ cd "$WORKDIR"
-   $ tar xzvf ngx_openresty-VERSION.tar.gz
-   $ cd ngx_openresty-VERSION/
+   $ wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz
+   $ tar xzvf ngx_openresty-*.tar.gz
+   $ cd ngx_openresty-*/
    $ ./configure --with-luajit
    $ make
-   $ make install
-   $ cd "$WORKDIR" 
    ```
    Note that the path to the set-misc-nginx-module will look something like "$WORKDIR/ngx_openresty-VERSION/build/set-misc-nginx-module-&lt;some-revision-number&gt;" and the path to ngx-devel-kit will look something like "$WORKDIR/ngx_openresty-VERSION/build/ngx-devel-kit-&lt;some-revision-number&gt;"
 
