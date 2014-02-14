@@ -81,8 +81,8 @@
        --add-module="$WORKDIR/ngx_pagespeed" \
        --prefix="$WORKDIR/testing" \
        --add-module="$WORKDIR/ngx_cache_purge" \
-       --add-module="$SET_MISC_MODULE" \
        --add-module="$NGX_DEVEL_KIT" \
+       --add-module="$SET_MISC_MODULE" \
        --with-debug
    $ make && make install
    ```
