@@ -33,6 +33,7 @@
    ```
    $ cd "$WORKDIR"
    $ git clone https://github.com/pagespeed/ngx_pagespeed.git
+   $ cd ngx_pagespeed
    $ git checkout trunk-tracking
    $ git checkout -b yourname-trunk-tracking
    ```
