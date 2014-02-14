@@ -32,7 +32,7 @@
 4. Check out ngx_pagespeed:
    ```
    $ cd "$WORKDIR"
-   $ git clone https://github.com/pagespeed/ngx_pagespeed.git
+   $ git clone git@github.com:pagespeed/ngx_pagespeed.git
    $ cd ngx_pagespeed
    $ git checkout trunk-tracking
    $ git checkout -b yourname-trunk-tracking
