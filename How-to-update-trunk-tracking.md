@@ -35,7 +35,7 @@
    $ git clone git@github.com:pagespeed/ngx_pagespeed.git
    $ cd ngx_pagespeed
    $ git checkout trunk-tracking
-   $ git checkout -b yourname-trunk-tracking
+   $ git checkout -b ${USER}-trunk-tracking
    ```
 
 5. Checkout ngx_cache_purge (required for testing):
