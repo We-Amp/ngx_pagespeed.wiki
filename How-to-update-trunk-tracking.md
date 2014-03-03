@@ -72,7 +72,7 @@
 
    We're using nginx trunk so we don't repeat [Issue 578](https://github.com/pagespeed/ngx_pagespeed/issues/578) which was caused by us not compiling against a new nginx release.
 
-9. Look through the changes to mod_pagespeed since the svn revision you looked up in step 6.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`.
+9. Look through the changes to mod_pagespeed since the svn revision you looked up in step 6.  The [list of changes](https://code.google.com/p/modpagespeed/source/list) is useful here.  You don't need to look at every change, mostly just the ones touching the `apache/` and `install/` directories.  Port these changes.  Changes to `apache/system_test.sh` need to get copied into `test/nginx_system_test.sh`. Changes in debug.conf.template go to `test/pagespeed_test.conf.template`.
 
 10. Build ngx_pagespeed:
    ```
