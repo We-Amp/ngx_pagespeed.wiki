@@ -11,8 +11,8 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
        /path/to/mod_pagespeed/ \
        /path/to/sbin/nginx
    ```
-7. Run the tests again with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
-
+7. Run the tests again with
+   `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 8  Run steps 7 and 8 again with USE_VALGRIND=true.
 9. If you made any changes in step 5 or in response to failing tests, send your changes out for review as a pull request against `release-VERSION-beta`: https://github.com/pagespeed/ngx_pagespeed/compare/release-VERSION-beta...USERNAME-prepare-release-VERSION-beta
 10. When those are merged and pushed github will automatically generate   https://github.com/pagespeed/ngx_pagespeed/archive/release-VERSION-beta.zip
@@ -27,4 +27,4 @@ If you're doing a point release, that is a release based off of another release,
 1. Check out release-PREV-VERSION-beta (If making 1.7.30.8 the `PREV-VERSION` would be 1.7.30.7.)
 2. Follow all the steps above, starting with step 2.
 
-The easiest place to go wrong in this process is if the binaries for the PSOL release aren't generated properly.  Step 6 should catch this, and step 12 definitely should if there's anything wrong.
+The easiest place to go wrong in this process is if the binaries for the PSOL release aren't generated properly.  Step 6 should catch this, and step 13 definitely should if there's anything wrong.
