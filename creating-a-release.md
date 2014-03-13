@@ -7,9 +7,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 5. Make whatever changes you need to get it to build against `http://modpagespeed.googlecode.com/svn/tags/VERSION/src`.
 6. Run the standard tests:
    ```
-   $ test/run_tests.sh 8050 8051 \
-       /path/to/mod_pagespeed/ \
-       /path/to/sbin/nginx
+   $ test/run_tests.sh 8050 8051 /path/to/mod_pagespeed/ /path/to/sbin/nginx
    ```
 7. Run the tests again with
    `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
