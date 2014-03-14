@@ -29,13 +29,14 @@
           all
    ```
 
-4. Check out ngx_pagespeed:
+4. Check out ngx_pagespeed and merge in any changes from master:
    ```
    $ cd "$WORKDIR"
    $ git clone git@github.com:pagespeed/ngx_pagespeed.git
    $ cd ngx_pagespeed
    $ git checkout trunk-tracking
    $ git checkout -b ${USER}-trunk-tracking
+   $ git merge master
    ```
 
 5. Checkout ngx_cache_purge (required for testing):
