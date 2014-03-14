@@ -1,6 +1,6 @@
 When a new version of mod_pagespeed is released with a new version of PSOL we want to make a corresponding release.  Process:
 
-1. Check out `trunk-tracking`
+1. Check out `trunk-tracking`, merge `master` into it.
 2. `git checkout -b release-VERSION-beta`
 3. `git grep OLDVERSION` and replace all the usages.  So I did `git grep 1.6.29.7` and changed all to `1.7.30.1`.  Commit this with a message like `release: version 1.6.29.7 -> 1.7.30.1`.
 4. `git checkout -b USERNAME-prepare-release-VERSION-beta`
@@ -17,12 +17,13 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 11. `git checkout release-VERSION-beta`
 12. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
 13. Follow the build instructions from a user's perspective.  These are the ones at https://github.com/pagespeed/ngx_pagespeed/tree/release-VERSION-beta#readme
-14. If this all works, update `README` on the `master` branch to tell people to use the new version.
+14. If this all works, we need to replace the `master` branch with the release branch: `git push -f origin release-VERSION-beta:master`.  Make sure you remembered to merge `master` into `trunk-tracking` in step 1. 
 15. You're ready to announce the release!
 
 If you're doing a point release, that is a release based off of another release, like "1.7.30.2" based on "1.7.30.1" the steps are a slightly different:
 
 1. Check out release-PREV-VERSION-beta (If making 1.7.30.8 the `PREV-VERSION` would be 1.7.30.7.)
 2. Follow all the steps above, starting with step 2.
+3. In step 14, instead of replacing the `master` branch, merge `release-VERSION-beta` into `master.
 
 The easiest place to go wrong in this process is if the binaries for the PSOL release aren't generated properly.  Step 6 should catch this, and step 13 definitely should if there's anything wrong.
