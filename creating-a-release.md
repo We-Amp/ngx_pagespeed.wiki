@@ -24,6 +24,6 @@ If you're doing a point release, that is a release based off of another release,
 
 1. Check out release-PREV-VERSION-beta (If making 1.7.30.8 the `PREV-VERSION` would be 1.7.30.7.)
 2. Follow all the steps above, starting with step 2.
-3. In step 14, instead of replacing the `master` branch, merge `release-VERSION-beta` into `master.
+3. In step 14, instead of replacing the `master` branch, merge `release-VERSION-beta` into `master`.
 
 The easiest place to go wrong in this process is if the binaries for the PSOL release aren't generated properly.  Step 6 should catch this, and step 13 definitely should if there's anything wrong.
