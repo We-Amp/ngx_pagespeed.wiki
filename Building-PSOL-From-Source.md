@@ -10,7 +10,7 @@ $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/tags/1.7.30.1/src
-$ gclient sync --force --jobs=1
+$ gclient sync --force --jobs=1 # add --revision=xxxx for a specific svn revision
 $ cd src/
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
