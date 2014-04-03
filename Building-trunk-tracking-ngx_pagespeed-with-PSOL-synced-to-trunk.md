@@ -10,9 +10,9 @@ $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
-$ gclient sync --force --jobs=1
+# look the version number NNNN up in the trunk-tracking commit history
+$ gclient sync --revision src@NNNN --force --jobs=1
 $ cd src/
-$ svn up -rNNNN # look this version number up in the trunk-tracking commit history 
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
        BUILDTYPE=Release \
