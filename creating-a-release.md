@@ -22,7 +22,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 
 If you're doing a point release, that is a release based off of another release, like "1.7.30.2" based on "1.7.30.1" the steps are a slightly different:
 
-1. Check out release-PREV-VERSION-beta (If making 1.7.30.8 the `PREV-VERSION` would be 1.7.30.7.)
+1. If you're releasing from the 1.N branch and `master` is also on the 1.N branch, check out `master`.  Otherwise check out release-PREV-VERSION-beta (If making 1.7.30.8 the `PREV-VERSION` would be 1.7.30.7.)  The reason to go from master is we want to include any bug fixes that have been made on the master branch.
 2. Follow all the steps above, starting with step 2.
 3. In step 14, instead of replacing the `master` branch, merge `release-VERSION-beta` into `master`.
 
