@@ -11,7 +11,7 @@ $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
 # look the version number NNNN up in the trunk-tracking commit history
-$ gclient sync src@NNNN --force --jobs=1
+$ gclient sync --revision NNNN --force --jobs=1
 $ cd src/
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
