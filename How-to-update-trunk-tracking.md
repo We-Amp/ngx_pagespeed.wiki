@@ -114,4 +114,4 @@ $ git pull
 $ git checkout -b "${USER}-merge-master-to-tt"
 $ git merge origin/master
     ```
-    Then run the tests (steps 11, 12, 13) again, commit this as "trunk-tracking: merge in master", and send in a pull request to merge your branch to `trunk-tracking`.
+    Then run the tests (steps 11, 12, 13) again, commit this as `trunk-tracking: merge in master`, and send in a pull request to merge your branch to `trunk-tracking`.
