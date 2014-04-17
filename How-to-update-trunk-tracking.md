@@ -29,14 +29,13 @@
           all
    ```
 
-4. Check out ngx_pagespeed and merge in any changes from master:
+4. Check out ngx_pagespeed:
    ```
    $ cd "$WORKDIR"
    $ git clone git@github.com:pagespeed/ngx_pagespeed.git
    $ cd ngx_pagespeed
    $ git checkout trunk-tracking
    $ git checkout -b ${USER}-trunk-tracking
-   $ git merge master
    ```
 
 5. Checkout ngx_cache_purge (required for testing):
@@ -106,3 +105,13 @@
 13. Repeat steps 11 and 12 with `TEST_NATIVE_FETCHER=true TEST_SERF_FETCHER=false`.
 
 14. Commit your change as `trunk-tracking: update from rNNNN to rNNNN` and push to github.  Then send a pull request to merge it to `trunk-tracking` (not `master`, which is the default).  For an example, see [#597](https://github.com/pagespeed/ngx_pagespeed/pull/597).
+
+15. After your pull request is merged to `trunk-tracking`, we need to merge `master` to `trunk-tracking`:
+    ```
+$ cd "$WORKDIR/ngx_pagespeed"
+$ git checkout trunk-tracking
+$ git pull
+$ git checkout -b "${USER}-merge-master-to-tt"
+$ git merge origin/master
+    ```
+    Then run the tests (steps 11, 12, 13) again, commit this as "trunk-tracking: merge in master", and send in a pull request to merge your branch to `trunk-tracking`.
