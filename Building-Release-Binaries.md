@@ -27,7 +27,9 @@ This will create a `psol` directory that has headers and a few source files.
 Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
 
 On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) stopping once you have `pagespeed_automatic.a`.  Check if you have a Release version of pagespeed_automatic.a available from creating the release in the first place:
-  find . -name pagespeed_automatic.a -ls
+
+    find . -name pagespeed_automatic.a -ls
+
 If not, build specify `BUILDTYPE=Release`.  If you do, you can proceed to the next step, but you'll probably need to come back here to build the Debug version later.
 
 Now the two VMs have all the Release binaries built.  Run a bunch of scps to get them down to your system:
