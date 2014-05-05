@@ -1,6 +1,6 @@
 Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/pagespeed/ngx_pagespeed#how-to-build) or [building PSOL from source synced to the tagged version] (https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) but if you want to use the latest PSOL source and build ngx_pagespeed against this source, you need to follow these instructions.
 
-First build mod_pagespeed at the trunk revision that ngx_pagespeed trunk-tracking has been updated to work with. You can see [the commit history](https://github.com/pagespeed/ngx_pagespeed/commits/trunk-tracking) of the trunk-tracking branch to find the latest PSOL revision that the branch has been updated to work with. This is usually mentioned in the pull request's description.
+First build mod_pagespeed from source.
 
 ```bash
 $ mkdir -p ~/bin
@@ -10,8 +10,7 @@ $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
 $ gclient config http://modpagespeed.googlecode.com/svn/trunk/src
-# look the version number NNNN up in the trunk-tracking commit history
-$ gclient sync --revision NNNN --force --jobs=1
+$ gclient sync --force --jobs=1
 $ cd src/
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
