@@ -4,7 +4,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 2. run `git checkout RELCOMMIT`
 3. merge in `master`: `git merge master`
 4. `git checkout -b release-VERSION-beta`
-5. `git grep OLDVERSION` and replace all the usages.  So I did `git grep 1.6.29.7` and changed all to `1.7.30.1`.  Commit this with a message like `release: version 1.6.29.7 -> 1.7.30.1`.
+5. `git grep OLDVERSION` and replace all the usages.  So I did `git grep 1.6.29.7` and changed all to `1.7.30.1`.  Commit this with a command like `git commit -am 'release: version 1.6.29.7 -> 1.7.30.1'`.
 6. `git checkout -b USERNAME-prepare-release-VERSION-beta`
 7. Make whatever changes you need to get it to build against `http://modpagespeed.googlecode.com/svn/tags/VERSION/src`, including porting/backporting any tests.  Ideally there are no changes here.
 8. Run the standard tests:
