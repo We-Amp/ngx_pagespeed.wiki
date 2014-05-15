@@ -32,17 +32,12 @@ On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/
 
 If not, build specify `BUILDTYPE=Release`.  If you do, you can proceed to the next step, but you'll probably need to come back here to build the Debug version later.
 
-Now the two VMs have all the Release binaries built.  Run a bunch of scps to get them down to your system:
+Now the two VMs have all the Release binaries built.  Use scp to copy them down to your system:
 
-    for library in \
-        net/instaweb/automatic/pagespeed_automatic.a \
-        out/Release/obj.target/third_party/serf/libserf.a \
-        out/Release/obj.target/third_party/apr/libapr.a \
-        out/Release/obj.target/third_party/aprutil/libaprutil.a
-      do scp hostname-32-bit:mod_pagespeed/src/$library /path/to/your/new/psol/lib/Release/linux/ia32/
-    done
-
-Then repeat to copy from `hostname-64-bit` to `linux/x64`.
+    scp hostname-32-bit:mod_pagespeed/src/pagespeed_automatic.a \
+       /path/to/your/new/psol/lib/Release/linux/ia32/
+    scp hostname-64-bit:mod_pagespeed/src/pagespeed_automatic.a \
+       /path/to/your/new/psol/lib/Release/linux/x64/
 
 Then on each VM, start over to make Debug builds.  This is:
 
