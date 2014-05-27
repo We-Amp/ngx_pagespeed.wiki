@@ -20,11 +20,27 @@ git checkout [branch]
 scripts/prepare_psol.sh /path/to/mod_pagespeed/src/
 ```
 
-If you're making a normal release then `[branch]` would be `trunk-tracking`.  If you're making a point release, like 1.7.30.2 to update 1.7.30.1, then `[branch]` would be the branch name of the previous release in that series, like `release-1.7.30.1-beta`.
+Note that your mod_pagespeed checkout actually needs to be named "mod_pagespeed", so create a symlink with that name if necessary.  If you're making a normal release then `[branch]` would be `trunk-tracking`.  If you're making a point release, like 1.7.30.2 to update 1.7.30.1, then `[branch]` would be the branch name of the previous release in that series, like `release-1.7.30.1-beta`.
 
 This will create a `psol` directory that has headers and a few source files.
 
-Next we need to populate `psol/lib`, which means building binaries.  We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
+Next we need to populate `psol/lib`, which means building binaries.  If you pacakge builds went according to plan, that should already have happened on your two CentOS5 VMs, and you should find the appropriate files on gelato.cbf:release/1.2.3.4/psol.  You'll see something like this:
+
+    gelato$ find release/1.2.3.4/psol -type f
+    release/1.8.31.3/psol/lib/Release/linux/x64/pagespeed_js_minify
+    release/1.8.31.3/psol/lib/Release/linux/x64/pagespeed_automatic.a
+    release/1.8.31.3/psol/lib/Release/linux/ia32/pagespeed_js_minify
+    release/1.8.31.3/psol/lib/Release/linux/ia32/pagespeed_automatic.a
+    release/1.8.31.3/psol/lib/Debug/linux/x64/pagespeed_automatic.a
+    release/1.8.31.3/psol/lib/Debug/linux/ia32/pagespeed_automatic.a
+
+If that's true, you can just:
+```bash
+rsync -a psol gelato.cbf:release/1.2.3.4/psol
+```
+and then create the .tar file on gelato as described in the last set of commands on this page.  Otherwise you should read on.
+
+We want to build these on a linux system running a toolchain at least as old as any we might want to distribute to.  A CentOS 5 VM is good here, because that's going to be running GCC 4.1.  We want both 32 and 64 bit binaries, so you need two VMs.
 
 On each VM, [build PSOL from source](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) stopping once you have `pagespeed_automatic.a`.  Check if you have a Release version of pagespeed_automatic.a available from creating the release in the first place:
 
