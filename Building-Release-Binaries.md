@@ -68,6 +68,7 @@ Run the same scps again, this time to `lib/Debug/...`.
 If you built this off of tag 1.2.3.4 then tar it up as:
 
 ```bash
+find psol/lib -name '*.a' | xargs -n 1 ranlib
 tar -cvf 1.2.3.4.tar psol/
 gzip --best 1.2.3.4.tar
 ```
