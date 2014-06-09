@@ -1,4 +1,4 @@
-To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You need to add three modules, however: ngx_cache_purge, set-misc-nginx-module, and ngx_devel_kit.  This changes the installation process to look something like:
+To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to add three modules that we use for testing: ngx_cache_purge, set-misc-nginx-module, and ngx_devel_kit.  This changes the installation process to look something like:
 
 ```
 # at this point you've got nginx and ngx_pagespeed downloaded, including psol
