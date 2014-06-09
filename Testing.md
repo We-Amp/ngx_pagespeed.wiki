@@ -1,4 +1,27 @@
-To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to check out mod_pagespeed, but we can take a shortcut and do this the easy way, without gyp, because we don't need any dependencies:
+To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You need to add three modules, however: ngx_cache_purge, set-misc-nginx-module, and ngx_devel_kit.  This changes the installation process to look something like:
+
+```
+# at this point you've got nginx and ngx_pagespeed downloaded, including psol
+git clone https://github.com/FRiCKLE/ngx_cache_purge.git
+NGX_CACHE_PURGE=$PWD/ngx_cache_purge
+
+wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz  # check http://openresty.org/#Download
+tar xzvf ngx_openresty-*.tar.gz
+cd ngx_openresty-*/
+./configure --with-luajit
+make # no need to "make install"
+SET_MISC_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/set-misc-nginx-module-*/)
+NGX_DEVEL_KIT=$(echo $WORKDIR/ngx_openresty-*/build/ngx_devel_kit-*/)
+
+cd nginx-whatever
+./configure \
+   --add-module="/path/to/ngx_pagespeed" \
+   --add-module="$NGX_CACHE_PURGE" \
+   --add-module="$NGX_DEVEL_KIT" \
+   --add-module="$SET_MISC_MODULE"
+```
+
+Next, check out mod_pagespeed.  We can take a shortcut and do this the easy way, without `gyp`, because we don't need any dependencies:
 
 ```bash
 $ svn checkout https://modpagespeed.googlecode.com/svn/tags/VERSION/ mod_pagespeed
