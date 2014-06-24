@@ -30,7 +30,7 @@ http {
 
     # This server specializes and will not use LoadFromFile
     # It could add LoadFromFile configuration with or without script variables,
-    # and then that be used instead
+    # and then that would be used instead
     server {
         ...
         pagespeed ClearInheritedScripts;
