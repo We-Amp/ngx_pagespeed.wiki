@@ -1,6 +1,6 @@
 ## Overview
 
-https://github.com/pagespeed/ngx_pagespeed/commit/75a4481750c477586646c5b232224fc0bac31334 adds support for script variables in pagespeed LoadFromFileXXX configuration entries. Script support for those options makes it possible to configure a generic mapping of http hosts to disk, to reduce the amount of configuration required when you want to load as much from disk as possible but have a lot of `server{}` blocks.
+The master branch now has support for script variables in pagespeed LoadFromFileXXX configuration entries. Script support for those options makes it possible to configure a generic mapping of http hosts to disk, to reduce the amount of configuration required when you want to load as much from disk as possible but have a lot of `server{}` blocks.
 
 When `ProcessScriptVariables` is turned on, `$` is reserved for declaring script variables in `LoadFromFileXXX` lines. If you need `$` in such configuration lines, you have to write `$ps_dollar` instead,
 so pre-existing configuration needs to be scanned before turning on `ProcessScriptVariables`.
