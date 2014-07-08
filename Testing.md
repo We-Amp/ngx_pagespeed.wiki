@@ -18,7 +18,8 @@ cd nginx-whatever
    --add-module="/path/to/ngx_pagespeed" \
    --add-module="$NGX_CACHE_PURGE" \
    --add-module="$NGX_DEVEL_KIT" \
-   --add-module="$SET_MISC_MODULE"
+   --add-module="$SET_MISC_MODULE" \
+   --with-ipv6
 ```
 
 Next, check out mod_pagespeed.  We can take a shortcut and do this the easy way, without `gyp`, because we don't need any dependencies:
