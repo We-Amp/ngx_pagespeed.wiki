@@ -1,5 +1,7 @@
 _As of 2012-12-21_
 
+(Since then we've added support for IPRO that has changed this a lot.  Someone needs to go over the code carefully to update this.  The main thing is that in step 2 below we no longer decline the request because instead we might have a cached response, and we only decline it if after checking the cache we're sure we don't.)
+
 Most of ngx_pagespeed is glue code, attaching PageSpeed to Nginx.  What's attached to what, and how does it work?
 
 The two main places we interact with an Nginx request are in a body filter and a content handler.  In the body filter we pass html to PageSpeed for optimizing, while in the content handler we respond to requests for optimized PageSpeed resources (css, images, javascript).  An example might be helpful.
