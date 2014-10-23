@@ -45,7 +45,7 @@
 | ccul  | int  | yes | number of unreplaced links | client(pagespeed clientside instrumentation) |
 | extraParams_  | ?  | ? | ? | client(pagespeed clientside instrumentation) |
 | ref  | url  | yes | document.referrer contents | client(pagespeed clientside instrumentation) |
-| ref  | url  | yes | this.htmlUrl_ | client(pagespeed clientside instrumentation) |
+| url  | url  | yes | url used to serve the page | (as seen by pagespeed serverside - XXX) | server |
 
 These parameters have been determined by inspecting these files:
 - https://code.google.com/p/modpagespeed/source/browse/trunk/src/net/instaweb/rewriter/add_instrumentation_filter.cc
