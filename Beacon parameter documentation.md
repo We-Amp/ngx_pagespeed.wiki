@@ -1,4 +1,4 @@
-### Beacon parameter documentation
+### Beacon parameter documentation (Work in progress!)
 
 | parameter  | type(unit) | optional | description  | source|
 |---|---|---|---|---|---|
