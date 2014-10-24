@@ -1,5 +1,8 @@
 ### Beacon parameter documentation (Work in progress!)
 
+*With the [Add Instrumentation](https://developers.google.com/speed/pagespeed/module/filter-instrumentation-add) filter, ngx_pagespeed will insert scripts to report back
+measurements to the server. This wiki aims to describe which parameters will be reported back.*
+
 | parameter  | type(unit) | optional | description  | source|
 |---|---|---|---|---|---|
 | exptid  | string  | yes, no experiment when not present | experiment id | server | 
