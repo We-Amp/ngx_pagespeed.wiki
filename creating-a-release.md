@@ -8,7 +8,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 6. Push this draft release branch to github: `git push origin release-VERSION-beta:release-VERSION-beta`
 7. `git checkout -b USERNAME-prepare-release-VERSION-beta`
 8. Make whatever changes you need to get it to build against `http://modpagespeed.googlecode.com/svn/tags/VERSION/src`, including porting/backporting any tests.  Ideally there are no changes here.
-9. Run the standard tests:
+9. Run the standard tests: (built with both --with-debug and without)
    ```
    $ test/run_tests.sh 8050 8051 /path/to/mod_pagespeed/ /path/to/sbin/nginx
    ```
