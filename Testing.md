@@ -5,7 +5,8 @@ To run the ngx_pagespeed tests you need to first have [built it](https://github.
 git clone https://github.com/FRiCKLE/ngx_cache_purge.git
 NGX_CACHE_PURGE=$PWD/ngx_cache_purge
 
-wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz  # check http://openresty.org/#Download
+# check http://openresty.org/#Download for the latest version
+wget http://openresty.org/download/ngx_openresty-VERSION.tar.gz
 tar xzvf ngx_openresty-*.tar.gz
 cd ngx_openresty-*/
 ./configure --with-luajit
