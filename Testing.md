@@ -1,4 +1,4 @@
-To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to add three modules that we use for testing: ngx_cache_purge, set-misc-nginx-module, and ngx_devel_kit.  This changes the installation process to look something like:
+To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to add four modules that we use for testing: ngx_cache_purge, set-misc-nginx-module, ngx_devel_kit, and headers-more.  This changes the installation process to look something like:
 
 ```
 # at this point you've got nginx and ngx_pagespeed downloaded, including psol
@@ -10,8 +10,9 @@ tar xzvf ngx_openresty-*.tar.gz
 cd ngx_openresty-*/
 ./configure --with-luajit
 make # no need to "make install"
-SET_MISC_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/set-misc-nginx-module-*/)
 NGX_DEVEL_KIT=$(echo $WORKDIR/ngx_openresty-*/build/ngx_devel_kit-*/)
+SET_MISC_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/set-misc-nginx-module-*/)
+HEADERS_MORE_MODULE=$(echo $WORKDIR/ngx_openresty-*/build/headers-more-nginx-module-*/)
 
 cd nginx-whatever
 ./configure \
@@ -19,6 +20,7 @@ cd nginx-whatever
    --add-module="$NGX_CACHE_PURGE" \
    --add-module="$NGX_DEVEL_KIT" \
    --add-module="$SET_MISC_MODULE" \
+   --add-module="$HEADERS_MORE_MODULE" \
    --with-ipv6
 ```
 
@@ -55,11 +57,8 @@ This should print out a lot of lines like:
 and then eventually:
 
     Failing Tests:
-      IPRO-optimized resources should have fixed size, not chunked.
-      IPRO-optimized resources should have fixed size, not chunked.
-      IPRO-optimized resources should have fixed size, not chunked.
-      IPRO-optimized resources should have fixed size, not chunked.
-    FAIL.
+      ...
+    MOSTLY PASS.  Expected failures only.
     With serf fetcher setup.
 
 Each of these failed tests is a known issue.
