@@ -10,7 +10,6 @@ $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
 $ gclient config https://github.com/pagespeed/mod_pagespeed.git --unmanaged --name=src
-$ gclient sync --force --jobs=1 # add --revision=xxxx for a specific git revision
 $ cd src/
 $ git checkout ${BRANCH}
 $ gclient sync --force --jobs=1 # add --revision=xxxx for a specific git revision
