@@ -26,12 +26,23 @@ you run into trouble, or ask for help on the mailing list.)
 
 Then build the pagespeed optimization library:
 
+
+against `trunk-tracking`
 ```bash
 $ cd ~/mod_pagespeed/src/pagespeed/automatic
 $ make BUILDTYPE=Release \
        -C ../../net/instaweb/automatic \
        AR.host="$PWD/../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../build/wrappers/ar.sh" \
+       all
+```
+
+or against `master` or a `1.9.32.x` tag.
+```bash
+$ cd ~/mod_pagespeed/src/net/instaweb/automatic
+$ make BUILDTYPE=Release \
+       AR.host="$PWD/../../../build/wrappers/ar.sh" \
+       AR.target="$PWD/../../../build/wrappers/ar.sh" \
        all
 ```
 
