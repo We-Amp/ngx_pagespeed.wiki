@@ -1,5 +1,27 @@
 Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/pagespeed/ngx_pagespeed#how-to-build) but if that isn't working for you or you want to make changes that require changing the PSOL core, then you need to build PSOL from source.
 
+If you are running Centos5, or have come across this error https://github.com/pagespeed/mod_pagespeed/issues/1115.
+
+```bash
+  LINK(target) out/Release/pagespeed_automatic_test
+/usr/bin/ld: BFD 2.17.50.0.6-26.el5 20061020 internal error, aborting at ../../bfd/merge.c line 863 in _bfd_merged_section_offset
+
+/usr/bin/ld: Please report this bug.
+
+collect2: ld returned 1 exit status
+```
+
+You will need to install a newer version of binutils.
+
+```bash
+$ wget http://ftp.gnu.org/gnu/binutils/binutils-2.25.tar.gz
+$ tar xvf binutils-2.25.tar.gz
+$ cd binutils-2.25
+$ ./configure
+$ make
+$ sudo make install
+```
+
 First build mod_pagespeed at the tag we currently work at:
 
 ```bash
