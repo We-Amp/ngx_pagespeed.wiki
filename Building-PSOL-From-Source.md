@@ -54,7 +54,7 @@ against `trunk-tracking`
 ```bash
 $ cd ~/mod_pagespeed/src/pagespeed/automatic
 $ make BUILDTYPE=Release \
-       -C ../../net/instaweb/automatic \
+       -C ../../pagespeed/automatic \
        AR.host="$PWD/../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../build/wrappers/ar.sh" \
        all
