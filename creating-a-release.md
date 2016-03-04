@@ -1,6 +1,6 @@
 When a new version of mod_pagespeed is released with a new version of PSOL we want to make a corresponding release.  Process:
 
-1. Find the git commit on `trunk-tracking` that corresponds to the svn revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
+1. Find the git commit on `trunk-tracking` that corresponds to the revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
 2. run `git checkout RELCOMMIT`
 3. `git checkout -b release-VERSION-beta`
 4. run `git log ..master --reverse` to show all the commits that are on master and not on this branch.  If any of those commits look like we need to keep them (there shouldn't be any, but there may be) then cherry-pick them onto this branch and also onto trunk-tracking.
