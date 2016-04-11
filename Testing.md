@@ -28,7 +28,11 @@ cd nginx-whatever
 Next, check out mod_pagespeed.  We can take a shortcut and do this the easy way, without `gyp`, because we don't need any dependencies:
 
 ```bash
-$ svn checkout https://modpagespeed.googlecode.com/svn/tags/VERSION/ mod_pagespeed
+$ mkdir mod_pagespeed
+$ cd mod_pagespeed
+$ git clone https://github.com/pagespeed/mod_pagespeed src
+$ cd src
+$ git checkout VERSION
 ```
 
 Then run:
