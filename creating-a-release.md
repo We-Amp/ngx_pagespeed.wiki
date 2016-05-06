@@ -6,7 +6,7 @@ When a new version of mod_pagespeed is released with a new version of PSOL we wa
 4. run `git log ..master --reverse` to show all the commits that are on master and not on this branch.  If any of those commits look like we need to keep them (there shouldn't be any, but there may be) then cherry-pick them onto this branch and also onto trunk-tracking.
 5. `git grep OLDVERSION` and replace all the usages.  So I did `git grep 1.6.29.7` and changed all to `1.7.30.1`.  Commit this with a command like `git commit -am 'release: version 1.6.29.7 -> 1.7.30.1'`.
 6. Push this draft release branch to github: `git push origin release-VERSION-beta:release-VERSION-beta`
-7. From the mod_pagespeed repo, run `install/verify_nginx_release.sh VERSION /path/to/VERSION.tar.gz`  This will build both debug and release versions of ngx_pagespeed to make sure it works.  If this works, run it again on a 32-bit system.
+7. Grab install/verify_nginx_release.sh from the mod_pagespeed repo and run `install/verify_nginx_release.sh VERSION /path/to/VERSION.tar.gz`  This will build both debug and release versions of ngx_pagespeed to make sure it works.  If this works, run it again on a 32-bit system.
 8. github will automatically generate https://github.com/pagespeed/ngx_pagespeed/archive/release-VERSION-beta.zip
 9. `git checkout release-VERSION-beta`
 10. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
