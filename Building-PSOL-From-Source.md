@@ -63,7 +63,7 @@ $ make BUILDTYPE=Release \
 
 or against `master` or a `1.9.32.x` tag.
 ```bash
-$ cd ~/mod_pagespeed/src/net/instaweb/automatic
+$ cd ~/mod_pagespeed/src/net/pagespeed/automatic
 $ make BUILDTYPE=Release \
        AR.host="$PWD/../../../build/wrappers/ar.sh" \
        AR.target="$PWD/../../../build/wrappers/ar.sh" \
