@@ -35,6 +35,7 @@ $ git clone https://github.com/pagespeed/mod_pagespeed.git src
 $ gclient config https://github.com/pagespeed/mod_pagespeed.git --unmanaged --name=src
 $ cd src/
 $ git checkout ${BRANCH}
+$ cd ..
 $ gclient sync --force --jobs=1 # add --revision=xxxx for a specific git revision
 $ make AR.host="$PWD/build/wrappers/ar.sh" \
        AR.target="$PWD/build/wrappers/ar.sh" \
