@@ -27,7 +27,7 @@ First build mod_pagespeed at the tag we currently work at:
 ```bash
 $ mkdir -p ~/bin
 $ cd ~/bin
-$ svn co https://src.chromium.org/svn/trunk/tools/depot_tools
+$ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
