@@ -20,3 +20,10 @@ If you're doing a point release, that is a release based off of another release,
 2. Follow all the steps above, starting with step 3.
 
 The easiest place to go wrong in this process is if the binaries for the PSOL release aren't generated properly.  Step 7 should catch this, and step 11 definitely should if there's anything wrong.
+
+Later, when you're ready to announce the release, update the `latest-beta` tag to point to the new release:
+
+    git checkout vVERSION-beta && \
+      git tag -d latest-beta && \
+      git tag -a latest-beta -m "Marking VERSION as latest-beta" && \
+      git push -f origin latest-beta
