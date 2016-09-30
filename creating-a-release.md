@@ -1,4 +1,4 @@
-When a new version of mod_pagespeed is released with a new version of PSOL we want to make a corresponding release.  Process:
+## Beta release process:
 
 1. Find the git commit on `trunk-tracking` that corresponds to the revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
 2. run `git checkout RELCOMMIT`
@@ -27,3 +27,18 @@ Later, when you're ready to announce the release, update the `latest-beta` tag t
       git tag -d latest-beta && \
       git tag -a latest-beta -m "Marking VERSION as latest-beta" && \
       git push -f origin latest-beta
+
+## Stable release process
+
+We don't change code between beta and stable, it's just a tagging thing.  So retag the beta version as both vVERSION-stable and latest-stable:
+
+```
+git checkout vVERSION-beta
+git tag -a vVERSION-stable -m "Release VERSION stable"
+
+git tag -d latest-stable
+git tag -a latest-stable -m "Marking VERSION as latest-stable
+
+git push origin vVERSION-stable
+git push -f origin latest-stable
+```
