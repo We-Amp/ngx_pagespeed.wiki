@@ -33,12 +33,13 @@ Later, when you're ready to announce the release, update the `latest-beta` tag t
 We don't change code between beta and stable, it's just a tagging thing.  So retag the beta version as both vVERSION-stable and latest-stable:
 
 ```
-git checkout vVERSION-beta
-git tag -a vVERSION-stable -m "Release VERSION stable"
+VERSION=1.11.33.4
+git checkout v${VERSION}-beta
+git tag -a v${VERSION}-stable -m "Release $VERSION stable"
 
 git tag -d latest-stable
-git tag -a latest-stable -m "Marking VERSION as latest-stable
+git tag -a latest-stable -m "Marking $VERSION as latest-stable
 
-git push origin vVERSION-stable
+git push origin v${VERSION}-stable
 git push -f origin latest-stable
 ```
