@@ -37,7 +37,7 @@ VERSION=1.11.33.4
 git checkout v${VERSION}-beta
 
 git tag -d latest-stable
-git tag -a latest-stable -m "Marking $VERSION as latest-stable
+git tag -a latest-stable -m "Marking $VERSION as latest-stable"
 
 git push -f origin latest-stable
 ```
