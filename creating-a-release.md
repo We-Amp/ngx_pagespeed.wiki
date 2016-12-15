@@ -2,7 +2,7 @@
 
 ### Only if this is a new release from trunk, create a release branch
 
-1. Find the git commit on `trunk-tracking` that corresponds to the revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
+1. Find the git commit on `master` that corresponds to the revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
 1. run `git checkout RELCOMMIT`
 1. Figure out the number for the new branch you want to create.
 1. Create the new branch with `git checkout -b NEWBRANCH`
