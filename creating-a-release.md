@@ -1,6 +1,6 @@
 ## Beta release process
 
-### Only if this is a new release from trunk, create a release branch
+### Only if this is a new release from master, create a release branch
 
 1. Find the git commit on `master` that corresponds to the revision at which the mod_pagespeed release was branched.  Call this RELCOMMIT.
 1. run `git checkout RELCOMMIT`
