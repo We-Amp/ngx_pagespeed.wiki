@@ -8,3 +8,5 @@ For Developers:
 * Release Process, so far only followed by people inside Google:
   * [Building Release Binaries](https://github.com/pagespeed/ngx_pagespeed/wiki/Building-Release-Binaries)
   * [Creating a Release](https://github.com/pagespeed/ngx_pagespeed/wiki/creating-a-release)
+
+Also see the [mod_pagespeed wiki](https://github.com/pagespeed/mod_pagespeed/wiki)
