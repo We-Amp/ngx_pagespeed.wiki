@@ -4,7 +4,7 @@
 measurements to the server. This wiki aims to describe which parameters will be reported back.*
 
 | parameter  | type(unit) | optional | description  | source|
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | exptid  | string  | yes, no experiment when not present | experiment id | server | 
 | hft |  int(ms) | yes, response was from cache when not present | header fetch time taken | server |
 | ft | int(ms)  |  yes, response was from cache when not present | fetch time taken  | server |
