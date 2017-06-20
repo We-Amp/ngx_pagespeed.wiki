@@ -42,3 +42,12 @@ git tag -a latest-stable -m "Marking $VERSION as latest-stable"
 
 git push -f origin latest-stable
 ```
+
+We also need to tag the stable version itself:
+
+```
+VERSION=1.12.34.2
+git checkout v${VERSION}-beta
+git tag -a v${VERSION}-stable -m "Release $VERSION as stable"                                                                                                                           
+git push origin v${VERSION}-stable
+```
