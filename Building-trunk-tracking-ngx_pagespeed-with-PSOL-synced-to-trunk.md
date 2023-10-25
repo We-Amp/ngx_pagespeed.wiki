@@ -1,4 +1,4 @@
-Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/pagespeed/ngx_pagespeed#how-to-build) or [building PSOL from source synced to the tagged version] (https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) but if you want to use the latest PSOL source and build ngx_pagespeed against this source, you need to follow these instructions.
+Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/We-Amp/ngx_pagespeed#how-to-build) or [building PSOL from source synced to the tagged version] (https://github.com/We-Amp/ngx_pagespeed/wiki/Building-PSOL-From-Source) but if you want to use the latest PSOL source and build ngx_pagespeed against this source, you need to follow these instructions.
 
 First build mod_pagespeed from source.
 
@@ -47,4 +47,4 @@ $ cd ~/ngx_pagespeed
 $ git checkout trunk-tracking
 ```
 
-Continue with the instructions given in the [building PSOL from source page] (https://github.com/pagespeed/ngx_pagespeed/wiki/Building-PSOL-From-Source) for downloading and building nginx.
+Continue with the instructions given in the [building PSOL from source page] (https://github.com/We-Amp/ngx_pagespeed/wiki/Building-PSOL-From-Source) for downloading and building nginx.

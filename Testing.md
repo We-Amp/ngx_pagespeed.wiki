@@ -1,4 +1,4 @@
-To run the ngx_pagespeed tests you need to first have [built it](https://github.com/pagespeed/ngx_pagespeed#how-to-build).  You also need to add four modules that we use for testing: ngx_cache_purge, set-misc-nginx-module, ngx_devel_kit, and headers-more.  This changes the installation process to look something like:
+To run the ngx_pagespeed tests you need to first have [built it](https://github.com/We-Amp/ngx_pagespeed#how-to-build).  You also need to add four modules that we use for testing: ngx_cache_purge, set-misc-nginx-module, ngx_devel_kit, and headers-more.  This changes the installation process to look something like:
 
 ```
 # at this point you've got nginx and ngx_pagespeed downloaded, including psol
@@ -30,7 +30,7 @@ Next, check out mod_pagespeed.  We can take a shortcut and do this the easy way,
 ```bash
 $ mkdir mod_pagespeed
 $ cd mod_pagespeed
-$ git clone https://github.com/pagespeed/mod_pagespeed src
+$ git clone https://github.com/We-Amp/mod_pagespeed src
 $ cd src
 $ git checkout VERSION
 ```
@@ -83,7 +83,7 @@ $ php-cgi -b 127.0.0.1:9000 &
 ```
 
 If it fails with some other error, that's a problem, and it would be helpful for
-you to [submit a bug](https://github.com/pagespeed/ngx_pagespeed/issues/new).
+you to [submit a bug](https://github.com/We-Amp/ngx_pagespeed/issues/new).
 
 Log files are in `test/tmp/error.log` and `test/tmp/access.log`.
 

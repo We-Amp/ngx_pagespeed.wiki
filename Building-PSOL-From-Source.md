@@ -1,6 +1,6 @@
-Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/pagespeed/ngx_pagespeed#how-to-build) but if that isn't working for you or you want to make changes that require changing the PSOL core, then you need to build PSOL from source.
+Most people will be fine using the binary distribution of PSOL to build ngx_pagespeed [the standard way](https://github.com/We-Amp/ngx_pagespeed#how-to-build) but if that isn't working for you or you want to make changes that require changing the PSOL core, then you need to build PSOL from source.
 
-If you are running Centos5, or have come across this error https://github.com/pagespeed/mod_pagespeed/issues/1115.
+If you are running Centos5, or have come across this error https://github.com/We-Amp/mod_pagespeed/issues/1115.
 
 ```bash
   LINK(target) out/Release/pagespeed_automatic_test
@@ -31,8 +31,8 @@ $ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
 $ export PATH=$PATH:~/bin/depot_tools
 $ mkdir ~/mod_pagespeed
 $ cd ~/mod_pagespeed
-$ git clone https://github.com/pagespeed/mod_pagespeed.git src
-$ gclient config https://github.com/pagespeed/mod_pagespeed.git --unmanaged --name=src
+$ git clone https://github.com/We-Amp/mod_pagespeed.git src
+$ gclient config https://github.com/We-Amp/mod_pagespeed.git --unmanaged --name=src
 $ cd src/
 $ git checkout ${BRANCH}
 $ cd ..
@@ -74,7 +74,7 @@ Check out ngx_pagespeed:
 
 ```bash
 $ cd ~
-$ git clone https://github.com/pagespeed/ngx_pagespeed.git
+$ git clone https://github.com/We-Amp/ngx_pagespeed.git
 ```
 
 Download and build nginx:

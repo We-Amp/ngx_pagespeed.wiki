@@ -16,10 +16,10 @@
 1. Commit this with a command like `git commit -am 'release: version 1.7.30.1'`.
 1. Push this draft release branch to github: `git push origin BRANCH`
 1. `git tag -a vVERSION-beta -m "Release VERSION beta" && git push origin vVERSION-beta`
-1. github will automatically generate https://github.com/pagespeed/ngx_pagespeed/archive/vVERSION-beta.zip
+1. github will automatically generate https://github.com/We-Amp/ngx_pagespeed/archive/vVERSION-beta.zip
 1. Run the automated installer to check that everything works. This requires the PSOL release has been pushed.  
   `bash <(curl -f -L -sS https://ngxpagespeed.com/install) --nginx-version latest --ngx-pagespeed-version VERSION`
-1. Follow the manual build instructions from a user's perspective.  These are the ones at https://github.com/pagespeed/ngx_pagespeed/tree/BRANCH#readme
+1. Follow the manual build instructions from a user's perspective.  These are the ones at https://github.com/We-Amp/ngx_pagespeed/tree/BRANCH#readme
 1. You're ready to announce the release!
 
 Later, when you announce the release, update the `latest-beta` tag to point to the new release:

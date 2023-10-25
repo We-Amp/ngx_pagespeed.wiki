@@ -1,1 +1,1 @@
-Moved to https://github.com/pagespeed/mod_pagespeed/wiki/Contributing
+Moved to https://github.com/We-Amp/mod_pagespeed/wiki/Contributing
